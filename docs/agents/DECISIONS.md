@@ -1,0 +1,37 @@
+# Decisions — P41 E-secretariat
+
+<!-- graffino-agentic:begin v1 -->
+> Constraints the code must obey. Status: `approved` (obey) · `proposed` (do not
+> build on it) · `superseded-by <ID>` (kept to explain old code).
+> Adding or changing an entry needs the user's OK (AGENTS.md → The gate).
+<!-- graffino-agentic:end -->
+
+## Index
+### [Delivery](decisions/delivery.md)
+- D-015 · Frontend stack
+- D-016 · Backend stack
+- D-017 · Deployment target
+- D-018 · Test and CI tools
+- D-019 · Language requirements
+
+### [Documents and deadlines](decisions/documents-and-deadlines.md)
+- D-005 · PDF issuance
+- D-006 · Gap-free document registration
+- D-007 · Public document verification
+- D-008 · Working-day deadlines
+
+### [Requests](decisions/requests.md)
+- D-001 · Supported request types
+- D-002 · Configurable request forms and workflows
+- D-003 · Request tracking and history
+- D-004 · Request notifications
+- D-012 · Secretariat queue and bulk actions
+- D-013 · Appointments and FAQ
+- D-014 · Portal roles
+
+### [Scholarship](decisions/scholarship.md)
+- D-009 · Grades CSV import
+- D-010 · Scholarship rules as data
+- D-011 · Scholarship ranking and explanations
+
+---
