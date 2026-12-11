@@ -6,7 +6,15 @@
 <!-- graffino-agentic:end -->
 
 ## Index
+- PATTERN-001 · Initialize a counter before locking it · candidate
 
 ---
 
-No patterns recorded. Add candidates as reusable practices emerge in the implementation.
+## PATTERN-001 · Initialize a counter before locking it
+
+- **Status:** candidate
+- **Use when:** Two transactions can be the first to write the same MySQL counter.
+- **How:** Upsert the composite key, then select that existing row for update in the caller's transaction.
+- **Example:** `backend/app/document_numbers.py` and the 20-writer case in `backend/tests/test_document_numbers.py`.
+- **Why:** The unique key serializes initialization and the transaction keeps the increment with the registered document.
+- **Source:** code · confidence high

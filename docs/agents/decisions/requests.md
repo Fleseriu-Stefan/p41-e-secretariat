@@ -17,6 +17,7 @@
 - **Why:** The portal needs to support the different inputs and approvals of each request type.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:10`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
 
 ## D-003 · Request tracking and history
 
@@ -26,6 +27,7 @@
 - **Why:** Users need to track requests over time.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:11`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
 
 ## D-004 · Request notifications
 
@@ -62,3 +64,4 @@
 - **Why:** The brief distinguishes applicants, handlers, approvers, and administrators.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:18`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10

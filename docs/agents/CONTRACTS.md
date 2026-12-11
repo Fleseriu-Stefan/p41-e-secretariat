@@ -9,8 +9,8 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-
 - C-001 · Ledger linter CLI · provided
+- C-002 · Local database environment · provided
 
 ---
 
@@ -24,6 +24,17 @@
 - **Shape:** Exit 0 when checks pass and exit 1 for ledger errors. Standard output reports errors and warnings.
 - **Rules:** Use no arguments in CI. Use `--fix` to update ledger indexes locally.
 - **Evidence:** `docs/agents/tools/ledger-lint.py` and `.github/workflows/ci.yml`.
+- **Source:** code · confidence high
+- **Confirmed:** 2026-12-10
+
+### C-002 · Local database environment
+
+- **Status:** approved
+- **Interface:** Compose reads the root `.env` and passes database settings to the services.
+- **Consumers:** `docker-compose.yml`, Alembic, and the backend database engine.
+- **Shape:** `MYSQL_DATABASE` and `MYSQL_USER` default to `p41`. Compose requires `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD`. The backend uses `MYSQL_HOST` and `MYSQL_PORT`, defaulting to `db` and `3306`.
+- **Rules:** Use the application database account for migrations. Only MySQL receives the root password.
+- **Evidence:** `.env.example`, `docker-compose.yml`, and `backend/app/db.py`.
 - **Source:** code · confidence high
 
 ## Consumed

@@ -91,17 +91,29 @@ React, TypeScript, Vite, FastAPI, MySQL 8.4, SQLAlchemy, Alembic, Docker Compose
 | Check | Command or status |
 |---|---|
 | Ledger lint | `python3 docs/agents/tools/ledger-lint.py` |
-| Tests | pytest. Not run: the application test suite has yet to be scaffolded. |
-| Install, run, build, and type-check | Not run: the application has yet to be scaffolded. See Q-009. |
+| Local database and migration | Fill the root `.env` from `.env.example`, then run `docker compose up`. The backend service applies Alembic and exits in slice 1a. |
+| Tests | Use the disposable MySQL procedure below. |
+| Frontend build and type-check | Pending the frontend scaffold. See Q-009. |
 | Screenshots | Not run: the UI and capture command have yet to be defined. See Q-010. |
 
-The pytest job expects `backend/requirements-dev.txt` once `backend/` exists.
-Update the workflow with the first scaffold if the chosen layout differs.
+Use a separate Compose project and a database name ending in `_test` for pytest.
+With the root `.env` populated, run the following in a fresh shell.
+
+```bash
+export COMPOSE_PROJECT_NAME=p41-local-tests MYSQL_DATABASE=p41_local_test
+docker compose up -d --wait db
+docker compose run --build --rm --no-deps backend sh -ec 'python -m pip install -r requirements-dev.txt && python -m pytest'
+docker compose down --volumes
+```
+
+The final command removes the disposable project's database volume.
 
 ## 3. Layout
 
 - `.claude/` holds the plan and build skills and the planner and builder agents.
 - `.github/workflows/` holds GitHub Actions CI.
+- `backend/` holds SQLAlchemy tables, Alembic revisions, core functions, and tests.
+- `docs/schema.md` diagrams the MySQL schema.
 - `docs/agents/` holds the project brief, architecture, ledger, and linter.
 - `docs/design/` holds UI rules, the registry, mocks, and screenshots.
 

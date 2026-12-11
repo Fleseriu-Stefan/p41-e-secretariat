@@ -34,4 +34,13 @@
 - D-010 · Scholarship rules as data
 - D-011 · Scholarship ranking and explanations
 
+### [Unit 1](decisions/unit-1.md)
+- D-020 · Local application runtime
+- D-021 · Local identity and server sessions
+- D-022 · Initial request database schema
+- D-023 · Transactional document number allocation
+- D-024 · Working-day calendar semantics
+- D-025 · Disposable MySQL in CI
+- D-026 · First UI baseline
+
 ---

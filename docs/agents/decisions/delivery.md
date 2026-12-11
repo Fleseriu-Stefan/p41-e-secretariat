@@ -8,6 +8,7 @@
 - **Why:** The student chose the stack from their previous project.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:22`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
 
 ## D-016 · Backend stack
 
@@ -17,6 +18,7 @@
 - **Why:** The student chose the stack from their previous project.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:23`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
 
 ## D-017 · Deployment target
 
@@ -35,6 +37,7 @@
 - **Why:** The brief specifies both checks for continuous integration.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:25`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
 
 ## D-019 · Language requirements
 
@@ -44,3 +47,4 @@
 - **Why:** The portal serves Romanian speakers and the project uses English for technical work.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:26`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10

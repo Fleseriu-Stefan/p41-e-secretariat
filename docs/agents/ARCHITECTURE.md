@@ -6,7 +6,8 @@
 
 ## Overview
 
-The application is at the setup stage. The following structure records the target stack.
+Slice 1a provides Compose, the MySQL schema and migrations, and the two core functions.
+The following diagram shows the target runtime after the frontend and deployment slices.
 The request portal serves student, secretary, approver, and admin roles.
 The public verification flow serves recipients of issued documents.
 
@@ -20,15 +21,15 @@ Portal and public verification users
                                SQLAlchemy / Alembic
 ```
 
-## Planned parts
+## Parts
 
 | Part | Responsibility |
 |---|---|
 | React frontend | Romanian UI for requests, status, queue, appointments, FAQ, and verification. |
 | FastAPI backend | Request workflows, notifications, deadlines, scholarship evaluation, document issuance, and booking. |
-| MySQL 8.4 | Application records. SQLAlchemy provides data access and Alembic manages migrations. |
+| MySQL 8.4 | The initial InnoDB schema is in [the schema diagram](../schema.md). SQLAlchemy defines the tables and Alembic manages migrations. |
 | Docker Compose and Caddy | Container deployment and web entry point on the Azure VM. |
-| GitHub Actions | Ledger lint and pytest after the backend test scaffold is available. |
+| GitHub Actions | Ledger lint and calendar unit tests run in slice 1a. The MySQL CI job is scheduled for slice 1b. |
 
 ## Planned data flows
 
@@ -41,15 +42,15 @@ Portal and public verification users
 
 | State | Where |
 |---|---|
-| Requests, workflows, history, appointment records, and registration sequence | Planned MySQL records. Schema awaits implementation. |
+| Requests, workflows, history, and registration sequence | The initial schema defines these MySQL tables. Appointment storage belongs to a later unit. |
 | Grade import and scholarship rule data | Stored rule representation and import schema await Q-006. |
 | Generated PDFs | Storage and issuance lifecycle await Q-004. |
 | Academic calendar | Sources and update process await Q-005. |
 
 ## Configuration and deployment
 
-The application layout and runtime commands await Q-009. Azure configuration and release steps await Q-011.
-See [AGENTS.md](../../AGENTS.md) for the commands available now.
+Slice 1a starts MySQL and runs Alembic as a one-shot backend service. See C-002 for database settings.
+See [AGENTS.md](../../AGENTS.md) for the Compose and test commands. Azure release steps await Q-011.
 
 ## Boundaries
 
