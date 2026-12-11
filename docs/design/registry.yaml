@@ -4,6 +4,9 @@
 designs:
   - id: DS-p41-login
     kind: screen
-    screenshots: []
+    source: frontend/src/main.tsx
+    screenshots:
+      - screens/DS-p41-login.360x800.light.png
+      - screens/DS-p41-login.1440x900.light.png
     design_ref: mocks/DS-p41-login.html
-    status: approved
+    status: implemented

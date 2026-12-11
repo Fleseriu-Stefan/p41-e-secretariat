@@ -43,7 +43,7 @@
 
 - **Status:** approved
 - **Interface:** Compose passes app settings from the root `.env` to FastAPI.
-- **Consumers:** FastAPI startup and the Vite API client planned for slice 1c.
+- **Consumers:** FastAPI startup and the local Compose backend service.
 - **Shape:** `APP_ENV` defaults to `production`. `APP_ORIGIN`, `ADMIN_EMAIL`, and all four role passwords are required. Positive integer `LOGIN_ACCOUNT_LIMIT` and `LOGIN_IP_LIMIT` default to `5` and `50`, respectively.
 - **Rules:** `COOKIE_SECURE` defaults to true. Use false only for HTTP on loopback in development. Production requires HTTPS. Both modes seed the configured admin and `student@example.invalid`, `secretary@example.invalid`, and `approver@example.invalid`.
 - **Evidence:** `.env.example`, `docker-compose.yml`, and `backend/app/settings.py`.
@@ -53,7 +53,7 @@
 
 - **Status:** approved
 - **Interface:** `GET /api/health`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`, and `GET /api/dashboard/{role}`.
-- **Consumers:** Compose health check, pytest, and the planned Vite client.
+- **Consumers:** Compose health check, pytest, and the login client in `frontend/src/main.tsx`.
 - **Shape:** Health returns `200 {"status":"ok"}` or `503 {"status":"unavailable"}`. Login accepts JSON email and password. Login, me, and the dashboard return JSON role on HTTP 200. Logout returns HTTP 204.
 - **Rules:** Login and logout require the configured Origin. Login sets an eight-hour `p41_session` cookie and logout clears it. Missing authentication or invalid credentials get HTTP 401. Wrong roles or origins get HTTP 403. A limit breach gets HTTP 429 with `Retry-After` in seconds.
 - **Evidence:** `backend/app/main.py`, `backend/app/auth.py`, and `backend/tests/test_auth.py`.

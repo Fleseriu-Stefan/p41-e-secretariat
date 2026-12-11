@@ -6,7 +6,7 @@
 
 ## Overview
 
-Slice 1b provides Compose, the MySQL schema and core functions, and the FastAPI identity and health endpoints.
+The local stack provides the MySQL schema and core functions, FastAPI identity and health endpoints, and the Romanian login page.
 The following diagram shows the target runtime after the frontend and deployment slices.
 The request portal serves student, secretary, approver, and admin roles.
 The public verification flow serves recipients of issued documents.
@@ -25,7 +25,7 @@ Portal and public verification users
 
 | Part | Responsibility |
 |---|---|
-| React frontend | Romanian UI for requests, status, queue, appointments, FAQ, and verification. |
+| React frontend | Romanian sign-in and signed-in role display. Vite proxies local `/api` calls to FastAPI. |
 | FastAPI backend | Login, sessions, dashboard role authorization, health, and core deadline and numbering functions. |
 | MySQL 8.4 | The initial InnoDB schema is in [the schema diagram](../schema.md). SQLAlchemy defines the tables and Alembic manages migrations. |
 | Docker Compose and Caddy | Container deployment and web entry point on the Azure VM. |
@@ -49,7 +49,7 @@ Portal and public verification users
 
 ## Configuration and deployment
 
-Compose starts MySQL, applies Alembic, seeds the configured accounts, and starts FastAPI. See C-002 and C-003.
+Compose starts MySQL, applies Alembic, seeds the configured accounts, starts FastAPI, and launches Vite. See C-002 and C-003.
 See [AGENTS.md](../../AGENTS.md) for the Compose and test commands. Azure release steps await Q-011.
 
 ## Boundaries

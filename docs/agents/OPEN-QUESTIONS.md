@@ -9,7 +9,6 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-
 - Q-001 · Request policy and workflow configuration
 - Q-002 · Identity and permissions
 - Q-003 · Notification delivery
@@ -19,7 +18,7 @@
 - Q-007 · Secretariat queue and appointments
 - Q-008 · FAQ ownership and content
 - Q-009 · App layout and verification commands
-- Q-010 · UI design and screenshot command
+- Q-010 · UI design and screenshot command · _answered_
 - Q-011 · Azure release setup
 
 ---
@@ -89,10 +88,9 @@
 
 ## Q-010 · UI design and screenshot command
 
-- **Status:** open
-- **Blocks:** Token source, supported themes and viewports, and a reproducible screenshot command.
+- **Status:** answered 2026-12-11
 - **Who answers:** Project owner
-- **Answer (Unit 1):** The single light-theme login mock and viewport sizes are approved in D-031. The concrete mock and its tokens are pending review.
+- **Answer:** The first login uses the approved light mock and CSS custom properties. Playwright captures it at 360×800 and 1440×900. See D-031 and the screenshot command in AGENTS.md.
 
 ## Q-011 · Azure release setup
 
