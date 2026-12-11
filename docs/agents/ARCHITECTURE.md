@@ -6,7 +6,8 @@
 
 ## Overview
 
-The application is at the setup stage. The following structure records the target stack.
+The local stack provides the MySQL schema and core functions, FastAPI identity and health endpoints, and the Romanian login page.
+The following diagram shows the target runtime after the frontend and deployment slices.
 The request portal serves student, secretary, approver, and admin roles.
 The public verification flow serves recipients of issued documents.
 
@@ -20,15 +21,15 @@ Portal and public verification users
                                SQLAlchemy / Alembic
 ```
 
-## Planned parts
+## Parts
 
 | Part | Responsibility |
 |---|---|
-| React frontend | Romanian UI for requests, status, queue, appointments, FAQ, and verification. |
-| FastAPI backend | Request workflows, notifications, deadlines, scholarship evaluation, document issuance, and booking. |
-| MySQL 8.4 | Application records. SQLAlchemy provides data access and Alembic manages migrations. |
+| React frontend | Romanian sign-in and signed-in role display. Vite proxies local `/api` calls to FastAPI. |
+| FastAPI backend | Login, sessions, dashboard role authorization, health, and core deadline and numbering functions. |
+| MySQL 8.4 | The initial InnoDB schema is in [the schema diagram](../schema.md). SQLAlchemy defines the tables and Alembic manages migrations. |
 | Docker Compose and Caddy | Container deployment and web entry point on the Azure VM. |
-| GitHub Actions | Ledger lint and pytest after the backend test scaffold is available. |
+| GitHub Actions | Ledger lint, pytest against MySQL 8.4, and pip-audit with a high and critical severity gate. |
 
 ## Planned data flows
 
@@ -41,18 +42,19 @@ Portal and public verification users
 
 | State | Where |
 |---|---|
-| Requests, workflows, history, appointment records, and registration sequence | Planned MySQL records. Schema awaits implementation. |
+| Requests, workflows, history, and registration sequence | The initial schema defines these MySQL tables. Appointment storage belongs to a later unit. |
 | Grade import and scholarship rule data | Stored rule representation and import schema await Q-006. |
 | Generated PDFs | Storage and issuance lifecycle await Q-004. |
 | Academic calendar | Sources and update process await Q-005. |
 
 ## Configuration and deployment
 
-The application layout and runtime commands await Q-009. Azure configuration and release steps await Q-011.
-See [AGENTS.md](../../AGENTS.md) for the commands available now.
+Compose starts MySQL, applies Alembic, seeds the configured accounts, starts FastAPI, and launches Vite. See C-002 and C-003.
+See [AGENTS.md](../../AGENTS.md) for the Compose and test commands. Azure release steps await Q-011.
 
 ## Boundaries
 
-Portal roles are defined in D-014. Sign-in and concrete permissions await Q-002.
+Portal roles are defined in D-014. FastAPI enforces the dashboard roles and stores session digests and login windows in MySQL. See C-004.
+The local server uses the socket peer for IP limits. Proxy trust for deployment belongs to Unit 2.
 Public verification is required by D-007. Its response fields await Q-004.
 The [contract ledger](CONTRACTS.md) defines interfaces as they become available.

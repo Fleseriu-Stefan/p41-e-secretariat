@@ -8,6 +8,7 @@
 - **Why:** These are the two document kinds the brief names for generation.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:12`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
 
 ## D-006 · Gap-free document registration
 
@@ -17,6 +18,7 @@
 - **Why:** The registry requires a continuous sequence in each scope despite concurrent issuance.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:12–13`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
 
 ## D-007 · Public document verification
 
@@ -26,6 +28,7 @@
 - **Why:** Recipients need a way to verify a document publicly.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:13`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
 
 ## D-008 · Working-day deadlines
 
@@ -35,3 +38,4 @@
 - **Why:** The brief uses working days as the unit for deadlines.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:14`
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-10

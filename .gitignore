@@ -2,3 +2,13 @@
 !.claude/skills/
 !.claude/agents/
 .claude/worktrees/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/

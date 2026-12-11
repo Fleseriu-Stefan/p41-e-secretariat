@@ -96,34 +96,53 @@ them; a ticket with UI has a design subtask instead (team addon).
 ## Source
 - Design board: none configured
 - Figma: none configured
-- Token source in code: pending the first UI scaffold (Q-010)
+- Token source in code: `frontend/src/styles.css`
 
 ## Tokens
 
-The tables await the first approved design.
+The login uses light mode at 360×800 and 1440×900, as approved in D-031.
 
 ### Color
-| Token | Light | Dark | Use |
-|---|---|---|---|
+| Token | Light | Use |
+|---|---|---|
+| `--text` | `#17243b` | Primary text |
+| `--muted` | `#4b5c75` | Supporting text |
+| `--canvas` | `#f3f6fa` | Page background |
+| `--surface` | `#fff` | Header, card, and fields |
+| `--line`, `--field-border` | `#d8e1eb`, `#77869b` | Decorative and control borders |
+| `--accent`, `--accent-hover` | `#214e83`, `#173c68` | Primary actions |
+| `--focus` | `#1b65ad` | Keyboard focus |
+| `--error`, `--error-bg` | `#8e252b`, `#fff4f3` | Error messages |
+| `--success`, `--success-bg` | `#17613f`, `#eef9f2` | Signed-in status |
 
 ### Typography
 | Token | Family | Size / line height | Weight | Use |
 |---|---|---|---|---|
+| `--font-title` | System UI | 2rem / 1.2 | Bold | Page heading |
+| `--font-brand` | System UI | 1.125rem / 1.5 | 700 | Brand |
+| `--font-body` | System UI | 1rem / 1.5 | 400 or 650 | Body and buttons |
+| `--font-small` | System UI | 0.875rem / 1.5 | 400 or 650 | Labels and status copy |
 
 ### Spacing
 | Token | Value |
 |---|---|
+| `--space-1` through `--space-16` | 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, and 4rem |
+| `--control-height`, `--mark-size` | 3rem, 2.25rem |
 
 ### Radius, shadow, motion
 | Token | Value | Use |
 |---|---|---|
+| `--radius`, `--radius-card` | 0.5rem, 1rem | Controls and card |
+| `--card-shadow` | `0 .75rem 2.5rem #182f4b0d` | Card elevation |
 
 ### Breakpoints / window sizes
 | Name | Min | Max |
 |---|---|---|
+| Narrow layout | 360px review size | 32rem |
+| Wide layout | Above 32rem | 1440px review size |
 
 ## Hard-coded values found (to migrate)
 | path:line | Value | Should be |
 |---|---|---|
 
-No UI code has been scaffolded.
+The login stylesheet defines the approved design tokens.

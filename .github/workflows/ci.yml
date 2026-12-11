@@ -18,20 +18,78 @@ jobs:
       - run: python3 docs/agents/tools/ledger-lint.py
 
   pytest:
-    name: Backend tests
+    name: Backend pytest on MySQL 8.4
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Run pytest when the backend exists
+      - name: Run pytest against a disposable Compose database
+        env:
+          COMPOSE_PROJECT_NAME: p41-ci-${{ github.run_id }}-${{ github.run_attempt }}
+          MYSQL_DATABASE: p41_ci_test
         run: |
-          if [ ! -d backend ]; then
-            echo "::notice::Backend tests start with the first application scaffold."
-            exit 0
-          fi
+          export MYSQL_PASSWORD="$(openssl rand -hex 24)"
+          export MYSQL_ROOT_PASSWORD="$(openssl rand -hex 24)"
+          trap 'docker compose down --volumes' EXIT
+          docker compose up -d --wait --wait-timeout 120 db
+          docker compose run --build --rm --no-deps backend sh -ec 'python -m pip install -r requirements-dev.txt && python -m pytest'
 
-          cd backend
-          python3 -m venv "$RUNNER_TEMP/p41-test-venv"
-          "$RUNNER_TEMP/p41-test-venv/bin/python" -m pip install -r requirements-dev.txt
-          "$RUNNER_TEMP/p41-test-venv/bin/python" -m pytest
+  audit:
+    name: Python dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pip-audit>=2.9,<3'
+      - run: python .github/scripts/audit_dependencies.py backend/requirements-dev.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  frontend:
+    name: Frontend build and browser tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+  deploy:
+    name: Deploy and smoke-test Azure
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [ledger, pytest, audit, frontend]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: p41-production
+      cancel-in-progress: false
+    steps:
+      - name: Deploy the CI-green revision over SSH
+        env:
+          P41_DEPLOY_SSH_KEY: ${{ secrets.P41_DEPLOY_SSH_KEY }}
+          P41_DEPLOY_KNOWN_HOSTS: ${{ secrets.P41_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          test -n "$P41_DEPLOY_SSH_KEY"
+          test -n "$P41_DEPLOY_KNOWN_HOSTS"
+          known_hosts=$(mktemp)
+          eval "$(ssh-agent -s)" >/dev/null
+          trap 'ssh-agent -k >/dev/null; rm -f "$known_hosts"' EXIT
+          printf '%s\n' "$P41_DEPLOY_KNOWN_HOSTS" > "$known_hosts"
+          printf '%s\n' "$P41_DEPLOY_SSH_KEY" | ssh-add -
+          unset P41_DEPLOY_SSH_KEY
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_hosts" -o ConnectTimeout=15 p41-deploy@companywatch-sf.austriaeast.cloudapp.azure.com "deploy $GITHUB_SHA"

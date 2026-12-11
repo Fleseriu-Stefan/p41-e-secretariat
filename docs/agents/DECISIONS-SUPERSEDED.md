@@ -8,5 +8,7 @@
 <!-- graffino-agentic:end -->
 
 ## Index
+### [Unit 1](decisions/unit-1.md)
+- D-026 · First UI baseline · _superseded-by D-031_
 
 ---

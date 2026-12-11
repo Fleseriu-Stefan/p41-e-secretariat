@@ -91,17 +91,34 @@ React, TypeScript, Vite, FastAPI, MySQL 8.4, SQLAlchemy, Alembic, Docker Compose
 | Check | Command or status |
 |---|---|
 | Ledger lint | `python3 docs/agents/tools/ledger-lint.py` |
-| Tests | pytest. Not run: the application test suite has yet to be scaffolded. |
-| Install, run, build, and type-check | Not run: the application has yet to be scaffolded. See Q-009. |
-| Screenshots | Not run: the UI and capture command have yet to be defined. See Q-010. |
+| Local app | Fill the root `.env` from `.env.example`, then run `docker compose up --build`. Visit `http://localhost:5173`. |
+| Health | `curl --fail http://localhost:5173/api/health` |
+| Tests | Use the disposable MySQL procedure below. |
+| Dependency audit | With pip-audit installed, run `python .github/scripts/audit_dependencies.py backend/requirements-dev.txt`. |
+| Frontend build and type-check | From `frontend/` with Node 24, run `npm ci` and `npm run build`. |
+| Browser tests and screenshots | From `frontend/`, run `npx playwright install chromium` and `P41_SCREENSHOT_DIR=../docs/design/screens npm test`. |
 
-The pytest job expects `backend/requirements-dev.txt` once `backend/` exists.
-Update the workflow with the first scaffold if the chosen layout differs.
+Use a separate Compose project and a database name ending in `_test` for pytest.
+With the root `.env` populated, run the following in a fresh shell.
+
+```bash
+export COMPOSE_PROJECT_NAME=p41-local-tests MYSQL_DATABASE=p41_local_test
+docker compose up -d --wait db
+docker compose run --build --rm --no-deps backend sh -ec 'python -m pip install -r requirements-dev.txt && python -m pytest'
+docker compose down --volumes
+```
+
+The final command removes the disposable project's database volume.
+
+Run `P41_TEST_URL=http://localhost:5173 npm run test:live` from `frontend/` against the local Compose stack. Supply the seed settings in the test process environment.
 
 ## 3. Layout
 
 - `.claude/` holds the plan and build skills and the planner and builder agents.
 - `.github/workflows/` holds GitHub Actions CI.
+- `backend/` holds SQLAlchemy tables, Alembic revisions, core functions, and tests.
+- `frontend/` holds the Romanian login page, Vite proxy, and Playwright tests.
+- `docs/schema.md` diagrams the MySQL schema.
 - `docs/agents/` holds the project brief, architecture, ledger, and linter.
 - `docs/design/` holds UI rules, the registry, mocks, and screenshots.
 
@@ -113,7 +130,7 @@ Update the workflow with the first scaffold if the chosen layout differs.
 ## 5. Release
 
 The default branch is `main`. The project targets the student's existing Azure VM.
-The student authorizes each release or deployment. Release mechanics are open in Q-011.
+Approved merges to `main` trigger production deployment after CI succeeds. See [the deployment runbook](docs/DEPLOY.md).
 
 ## 6. Definition of done
 
