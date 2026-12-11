@@ -33,7 +33,7 @@ jobs:
           export MYSQL_ROOT_PASSWORD="$(openssl rand -hex 24)"
           trap 'docker compose down --volumes' EXIT
           docker compose up -d --wait --wait-timeout 120 db
-          docker compose run --build --rm --no-deps backend sh -ec +            'python -m pip install -r requirements-dev.txt && python -m pytest'
+          docker compose run --build --rm --no-deps backend sh -ec 'python -m pip install -r requirements-dev.txt && python -m pytest'
 
   audit:
     name: Python dependency audit
