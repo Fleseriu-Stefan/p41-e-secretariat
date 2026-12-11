@@ -151,7 +151,7 @@ def test_login_and_logout_check_origin(api, environment, extra_headers):
 
 
 def test_ip_limit_survives_app_restart_and_ignores_forwarded_headers(api, api_database, environment):
-    for index in range(5):
+    for index in range(50):
         assert login(api, f"unknown-{index}@example.invalid", token_urlsafe(24)).status_code == 401
     with TestClient(create_app(AppSettings(**environment), api_database), base_url=ORIGIN) as restarted:
         response = restarted.post(
@@ -175,13 +175,25 @@ def test_account_limit_spans_ips_and_resets_after_expiry(api, api_database, envi
         assert login(client, environment["admin_email"], environment["admin_password"]).status_code == 200
 
 
-def test_parallel_requests_cannot_exceed_the_ip_budget(api):
-    def attempt(number):
-        response = login(api, f"parallel-{number}@example.invalid", token_urlsafe(24))
-        return response.status_code
+def test_parallel_requests_cannot_exceed_the_configured_ip_budget(api_database, environment, monkeypatch):
+    monkeypatch.setenv("LOGIN_IP_LIMIT", "7")
+    app = create_app(AppSettings(**environment), api_database)
+    with TestClient(app, base_url=ORIGIN) as client:
+        def attempt(number):
+            response = login(client, f"parallel-{number}@example.invalid", token_urlsafe(24))
+            return response.status_code
 
-    with ThreadPoolExecutor(max_workers=10) as workers:
-        assert sorted(workers.map(attempt, range(10))) == [401] * 5 + [429] * 5
+        with ThreadPoolExecutor(max_workers=10) as workers:
+            assert sorted(workers.map(attempt, range(10))) == [401] * 7 + [429] * 3
+
+
+def test_configured_account_budget_is_independent_of_ip(api_database, environment, monkeypatch):
+    monkeypatch.setenv("LOGIN_ACCOUNT_LIMIT", "2")
+    app = create_app(AppSettings(**environment), api_database)
+    email = "unknown@example.invalid"
+    for index, expected in enumerate((401, 401, 429), start=1):
+        with TestClient(app, base_url=ORIGIN, client=(f"192.0.2.{index}", 3000)) as client:
+            assert login(client, email, token_urlsafe(24)).status_code == expected
 
 
 def test_health_headers_and_cors(api):
