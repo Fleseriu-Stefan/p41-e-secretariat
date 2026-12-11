@@ -4,6 +4,35 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.fulfill({ status: 401 }));
 });
 
+test("validates an empty login in Romanian before sending a request", async ({ page }) => {
+  let loginRequests = 0;
+  await page.route("**/api/auth/login", (route) => {
+    loginRequests += 1;
+    return route.fulfill({ status: 422 });
+  });
+  await page.goto("/");
+
+  const email = page.getByLabel("Adresă de e-mail");
+  const password = page.getByLabel("Parolă");
+  const submit = page.getByRole("button", { name: "Intră în cont" });
+  await submit.click();
+
+  await expect(page.getByText("Completează adresa de e-mail.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Completează parola.", { exact: true })).toBeVisible();
+  await expect(email).toHaveAccessibleDescription("Completează adresa de e-mail.");
+  await expect(password).toHaveAccessibleDescription("Completează parola.");
+  await expect(email).toHaveAttribute("aria-invalid", "true");
+  await expect(password).toHaveAttribute("aria-invalid", "true");
+  await expect(email).toBeFocused();
+  await expect(page.locator("form")).toHaveAttribute("novalidate", "");
+
+  await email.fill("invalid-email");
+  await submit.click();
+  await expect(page.getByText("Adresa de e-mail nu este validă.", { exact: true })).toBeVisible();
+  await expect(email).toHaveAccessibleDescription("Adresa de e-mail nu este validă.");
+  expect(loginRequests).toBe(0);
+});
+
 test("submits by keyboard, keeps a pending state, and clears the session on logout", async ({ page }) => {
   let releaseLogin!: () => void;
   const pending = new Promise<void>((resolve) => { releaseLogin = resolve; });
