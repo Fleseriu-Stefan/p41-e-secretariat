@@ -62,13 +62,12 @@
 
 ## D-026 · First UI baseline
 
-- **Status:** approved
+- **Status:** superseded-by D-031
 - **Date:** 2026-12-10
 - **Rule:** Use a light theme, one login mock, and one shared dashboard mock whose content changes by role. Use CSS custom properties and capture Playwright screenshots at 360×800 and 1440×900.
 - **Why:** Verify the lightweight Romanian UI at both supported review sizes.
 - **Evidence:** Project owner's Unit 1 plan approval in chat, proposal G.
 - **Source:** user · confidence high
-- **Confirmed:** 2026-12-10
 
 ## D-027 · MySQL login rate limiting
 
@@ -101,3 +100,13 @@
 - **Why:** Known severe vulnerabilities in the backend dependencies must block CI.
 - **Evidence:** Project owner's Lab 2 checklist and `.github/scripts/audit_dependencies.py`.
 - **Source:** user · confidence high
+
+## D-031 · First login delivery
+
+- **Status:** approved
+- **Date:** 2026-12-11
+- **Rule:** Review one Romanian login mock in light mode with an inline signed-in state. Verify at 360×800 and 1440×900. Defer the dashboard mock.
+- **Why:** The first public release needs a small sign-in interface for the Lab 2 checkpoint.
+- **Evidence:** Project owner's combined login and Azure deployment plan approval.
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-11

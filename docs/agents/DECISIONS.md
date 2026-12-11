@@ -7,6 +7,11 @@
 <!-- graffino-agentic:end -->
 
 ## Index
+### [Azure deployment](decisions/azure-deployment.md)
+- D-032 · Shared Caddy ingress
+- D-033 · Automatic release from main
+- D-034 · Live smoke checks and release recovery
+
 ### [Delivery](decisions/delivery.md)
 - D-015 · Frontend stack
 - D-016 · Backend stack
@@ -41,10 +46,10 @@
 - D-023 · Transactional document number allocation
 - D-024 · Working-day calendar semantics
 - D-025 · Disposable MySQL in CI
-- D-026 · First UI baseline
 - D-027 · MySQL login rate limiting
 - D-028 · Environment-only account seeding
 - D-029 · API browser security
 - D-030 · Python dependency audit gate
+- D-031 · First login delivery
 
 ---

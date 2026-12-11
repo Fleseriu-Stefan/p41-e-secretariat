@@ -101,6 +101,7 @@ them; a ticket with UI has a design subtask instead (team addon).
 ## Tokens
 
 The tables await the first approved design.
+The first login review uses light mode at 360×800 and 1440×900, as approved in D-031.
 
 ### Color
 | Token | Light | Dark | Use |

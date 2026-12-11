@@ -92,11 +92,11 @@
 - **Status:** open
 - **Blocks:** Token source, supported themes and viewports, and a reproducible screenshot command.
 - **Who answers:** Project owner
-- **Answer (Unit 1):** The shared light-theme design and viewport sizes are approved in D-026. Confirm concrete tokens and mocks and record the capture command in slice 1c.
-- **Confirmed:** 2026-12-10
+- **Answer (Unit 1):** The single light-theme login mock and viewport sizes are approved in D-031. The concrete mock and its tokens are pending review.
 
 ## Q-011 · Azure release setup
 
 - **Status:** open
 - **Blocks:** Hostname, Compose service configuration, release process, access, and recovery.
 - **Who answers:** Project owner
+- **Answer (Azure deployment):** The owner identified the shared CompanyWatch VM and its Caddy ingress. The automatic release rules are in D-032 through D-034. Verify the Azure public IP allocation and approve the VM bootstrap before release.
