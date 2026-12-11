@@ -9,6 +9,7 @@
 ## Index
 ### [Azure deployment](decisions/azure-deployment.md)
 - D-032 · Shared Caddy ingress
+- D-035 · P41 MySQL buffer pool on the shared VM
 - D-033 · Automatic release from main
 - D-034 · Live smoke checks and release recovery
 

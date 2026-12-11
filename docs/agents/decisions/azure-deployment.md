@@ -10,6 +10,14 @@
 - **Source:** user · confidence high
 - **Confirmed:** 2026-12-11
 
+## D-035 · P41 MySQL buffer pool on the shared VM
+
+- **Status:** approved
+- **Rule:** Set the P41 production InnoDB buffer pool to 256 MiB. Verify the effective value and available VM memory after startup.
+- **Why:** The resized Azure VM has 4 GB RAM and also runs CompanyWatch.
+- **Evidence:** Project owner's deployment instruction and `compose.prod.yaml`.
+- **Source:** user · confidence high
+
 ## D-033 · Automatic release from main
 
 - **Status:** approved

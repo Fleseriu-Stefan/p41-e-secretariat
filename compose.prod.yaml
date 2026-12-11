@@ -1,0 +1,35 @@
+services:
+  db:
+    command: ["--innodb-buffer-pool-size=256M"]
+    restart: unless-stopped
+
+  backend:
+    ports: !reset []
+    restart: unless-stopped
+    command:
+      - sh
+      - -ec
+      - alembic upgrade head && exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips 172.31.251.2
+    networks:
+      default:
+      p41-edge:
+        aliases: [p41-api]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.production
+    ports: !reset []
+    volumes: !reset []
+    environment: !reset {}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+    networks:
+      p41-edge:
+        aliases: [p41-web]
+
+networks:
+  p41-edge:
+    external: true
+    name: p41-edge

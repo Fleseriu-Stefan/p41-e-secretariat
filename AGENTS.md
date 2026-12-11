@@ -130,7 +130,7 @@ Run `P41_TEST_URL=http://localhost:5173 npm run test:live` from `frontend/` agai
 ## 5. Release
 
 The default branch is `main`. The project targets the student's existing Azure VM.
-The student authorizes each release or deployment. Release mechanics are open in Q-011.
+Approved merges to `main` trigger production deployment after CI succeeds. See [the deployment runbook](docs/DEPLOY.md).
 
 ## 6. Definition of done
 

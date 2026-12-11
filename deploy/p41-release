@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 1 || ! $1 =~ ^[0-9a-f]{40}$ ]]; then
+    echo "Expected deploy <commit SHA>." >&2
+    exit 2
+fi
+revision=$1
+
+exec 9>/run/lock/p41-release.lock
+flock -w 300 9
+
+cd /opt/p41-e-secretariat
+git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+if [[ $(git rev-parse origin/main) != "$revision" ]]; then
+    if git merge-base --is-ancestor "$revision" origin/main; then
+        echo "A newer main revision superseded $revision."
+        exit 0
+    fi
+    echo "The requested revision is outside main." >&2
+    exit 1
+fi
+git checkout --detach "$revision"
+
+set -a
+source /etc/p41-e-secretariat/production.env
+set +a
+export COMPOSE_PARALLEL_LIMIT=1
+docker compose --env-file /etc/p41-e-secretariat/production.env -p p41 -f docker-compose.yml -f compose.prod.yaml +    up -d --build --wait --wait-timeout 180
+
+for (( attempt = 0; attempt < 30; attempt++ )); do
+    if curl --fail --silent --max-time 5 "$APP_ORIGIN/api/health" >/dev/null; then
+        break
+    fi
+    sleep 5
+done
+bash scripts/smoke.sh "$APP_ORIGIN"
