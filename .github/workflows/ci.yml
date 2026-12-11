@@ -16,6 +16,29 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 docs/agents/tools/ledger-lint.py
+      - name: Check deployment and smoke scripts
+        run: |
+          files=(deploy/* scripts/*.sh)
+          for file in "${files[@]}"; do
+            bash -n "$file"
+          done
+          shellcheck "${files[@]}"
+
+          # ShellCheck cannot validate Docker Compose subcommands.
+          docker() {
+            if [[ $1 != compose ]]; then return 1; fi
+            shift
+            while [[ $# -ge 2 && ( $1 == --env-file || $1 == -p || $1 == -f ) ]]; do
+              shift 2
+            done
+            if [[ ${1:-} != up ]]; then
+              printf 'Expected docker compose up, got %s\n' "${1:-<missing>}" >&2
+              return 1
+            fi
+          }
+          invocation=$(awk '/^docker compose / { found = 1 } found { print; if ($0 !~ /\\$/) exit } END { if (!found) exit 1 }' deploy/p41-release)
+          read -r -a args <<< "${invocation//$'\\\n'/ }"
+          docker "${args[@]:1}"
 
   pytest:
     name: Backend pytest on MySQL 8.4
