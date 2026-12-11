@@ -22,7 +22,6 @@ def seed_accounts(engine: Engine, settings: AppSettings) -> None:
             statement = select(users.c.id, users.c.role).where(users.c.email == email)
             account = connection.execute(statement).one_or_none()
             if account is None:
-                assert password is not None
                 create = mysql_insert(users).values(
                     email=email, role=role, password_hash=PASSWORDS.hash(password.get_secret_value())
                 )

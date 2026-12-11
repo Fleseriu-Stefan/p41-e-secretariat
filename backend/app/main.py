@@ -94,7 +94,9 @@ def create_app(settings: AppSettings | None = None, engine: Engine | None = None
     def login(payload: Credentials, request: Request, response: Response):
         email = payload.email.strip().lower()
         host = request.client.host if request.client else ""
-        retry = login_retry_after(database, email, host)
+        retry = login_retry_after(
+            database, email, host, account_limit=settings.login_account_limit, ip_limit=settings.login_ip_limit
+        )
         if retry:
             raise HTTPException(429, detail="Too many login attempts.", headers={"Retry-After": str(retry)})
         session = new_session(database, email, payload.password)

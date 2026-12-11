@@ -14,9 +14,11 @@ class AppSettings(DatabaseSettings):
     cookie_secure: bool = True
     admin_email: str
     admin_password: SecretStr = Field(min_length=1, max_length=1024)
-    student_password: SecretStr | None = None
-    secretary_password: SecretStr | None = None
-    approver_password: SecretStr | None = None
+    student_password: SecretStr = Field(min_length=1, max_length=1024)
+    secretary_password: SecretStr = Field(min_length=1, max_length=1024)
+    approver_password: SecretStr = Field(min_length=1, max_length=1024)
+    login_account_limit: int = Field(default=5, gt=0)
+    login_ip_limit: int = Field(default=50, gt=0)
 
     @field_validator("admin_email")
     @classmethod
@@ -43,20 +45,14 @@ class AppSettings(DatabaseSettings):
             raise ValueError("Insecure cookies are allowed only for development on localhost over HTTP.")
 
         for role, _, password in self.seed_accounts():
-            if password is None or not password.get_secret_value().strip():
+            if not password.get_secret_value().strip():
                 raise ValueError(f"{role.upper()}_PASSWORD is required.")
-            if len(password.get_secret_value()) > 1024:
-                raise ValueError(f"{role.upper()}_PASSWORD exceeds 1024 characters.")
         return self
 
-    def seed_accounts(self) -> list[tuple[Role, str, SecretStr | None]]:
-        accounts = [("admin", self.admin_email, self.admin_password)]
-        if self.app_env == "development":
-            accounts.extend(
-                [
-                    ("student", "student@example.invalid", self.student_password),
-                    ("secretary", "secretary@example.invalid", self.secretary_password),
-                    ("approver", "approver@example.invalid", self.approver_password),
-                ]
-            )
-        return accounts
+    def seed_accounts(self) -> list[tuple[Role, str, SecretStr]]:
+        return [
+            ("admin", self.admin_email, self.admin_password),
+            ("student", "student@example.invalid", self.student_password),
+            ("secretary", "secretary@example.invalid", self.secretary_password),
+            ("approver", "approver@example.invalid", self.approver_password),
+        ]

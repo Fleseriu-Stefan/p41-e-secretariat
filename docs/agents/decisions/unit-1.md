@@ -73,17 +73,17 @@
 ## D-027 · MySQL login rate limiting
 
 - **Status:** approved
-- **Rule:** Store login attempt counters in MySQL for each normalized account and client IP. Return HTTP 429 when either limit is reached.
-- **Why:** The limiter must work across processes and restarts.
-- **Evidence:** Project owner's Lab 2 checklist. See `backend/app/rate_limits.py` for the five-attempt, fifteen-minute windows.
+- **Rule:** Store login attempt counters in MySQL with fifteen-minute windows. Default to five attempts per account and fifty per client IP. Read positive overrides from `LOGIN_ACCOUNT_LIMIT` and `LOGIN_IP_LIMIT`. Return HTTP 429 on excess.
+- **Why:** Limits persist across processes and restarts. The faculty lab shares one public IP.
+- **Evidence:** Project owner's Lab 2 checklist and pre-deploy updates. See `backend/app/rate_limits.py` and `backend/app/settings.py`.
 - **Source:** user · confidence high
 
 ## D-028 · Environment-only account seeding
 
 - **Status:** approved
-- **Rule:** Seed one test account per role in development. Source seed passwords from the environment and abort app startup if any required secret is missing.
-- **Why:** Developers and tests need all four role accounts without committed credentials.
-- **Evidence:** Project owner's Lab 2 checklist and `backend/app/settings.py`.
+- **Rule:** Seed one test account per role in development and production. Read all four seed passwords from the server environment and abort startup if any required secret is missing. Preserve existing password hashes across restarts.
+- **Why:** The Lab 2 assessment needs all four test roles at the live URL.
+- **Evidence:** Project owner's Lab 2 checklist and pre-deploy updates. See `backend/app/settings.py` and `backend/app/auth.py`.
 - **Source:** user · confidence high
 
 ## D-029 · API browser security

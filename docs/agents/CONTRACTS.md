@@ -44,8 +44,8 @@
 - **Status:** approved
 - **Interface:** Compose passes app settings from the root `.env` to FastAPI.
 - **Consumers:** FastAPI startup and the Vite API client planned for slice 1c.
-- **Shape:** `APP_ENV` defaults to `production`. `APP_ORIGIN`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` are required. Development also requires `STUDENT_PASSWORD`, `SECRETARY_PASSWORD`, and `APPROVER_PASSWORD`.
-- **Rules:** `COOKIE_SECURE` defaults to true. Use false only for HTTP on loopback in development. Production requires HTTPS and seeds the admin. Development also seeds `student@example.invalid`, `secretary@example.invalid`, and `approver@example.invalid`.
+- **Shape:** `APP_ENV` defaults to `production`. `APP_ORIGIN`, `ADMIN_EMAIL`, and all four role passwords are required. Positive integer `LOGIN_ACCOUNT_LIMIT` and `LOGIN_IP_LIMIT` default to `5` and `50`, respectively.
+- **Rules:** `COOKIE_SECURE` defaults to true. Use false only for HTTP on loopback in development. Production requires HTTPS. Both modes seed the configured admin and `student@example.invalid`, `secretary@example.invalid`, and `approver@example.invalid`.
 - **Evidence:** `.env.example`, `docker-compose.yml`, and `backend/app/settings.py`.
 - **Source:** code · confidence high
 
