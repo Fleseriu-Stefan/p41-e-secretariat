@@ -23,6 +23,7 @@ fi
 git checkout --detach "$revision"
 
 set -a
+# shellcheck source=/dev/null
 source /etc/p41-e-secretariat/production.env
 set +a
 export COMPOSE_PARALLEL_LIMIT=1
