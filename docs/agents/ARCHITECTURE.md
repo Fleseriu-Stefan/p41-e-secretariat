@@ -6,7 +6,7 @@
 
 ## Overview
 
-Slice 1a provides Compose, the MySQL schema and migrations, and the two core functions.
+Slice 1b provides Compose, the MySQL schema and core functions, and the FastAPI identity and health endpoints.
 The following diagram shows the target runtime after the frontend and deployment slices.
 The request portal serves student, secretary, approver, and admin roles.
 The public verification flow serves recipients of issued documents.
@@ -26,10 +26,10 @@ Portal and public verification users
 | Part | Responsibility |
 |---|---|
 | React frontend | Romanian UI for requests, status, queue, appointments, FAQ, and verification. |
-| FastAPI backend | Request workflows, notifications, deadlines, scholarship evaluation, document issuance, and booking. |
+| FastAPI backend | Login, sessions, dashboard role authorization, health, and core deadline and numbering functions. |
 | MySQL 8.4 | The initial InnoDB schema is in [the schema diagram](../schema.md). SQLAlchemy defines the tables and Alembic manages migrations. |
 | Docker Compose and Caddy | Container deployment and web entry point on the Azure VM. |
-| GitHub Actions | Ledger lint and calendar unit tests run in slice 1a. The MySQL CI job is scheduled for slice 1b. |
+| GitHub Actions | Ledger lint, pytest against MySQL 8.4, and pip-audit with a high and critical severity gate. |
 
 ## Planned data flows
 
@@ -49,11 +49,12 @@ Portal and public verification users
 
 ## Configuration and deployment
 
-Slice 1a starts MySQL and runs Alembic as a one-shot backend service. See C-002 for database settings.
+Compose starts MySQL, applies Alembic, seeds the configured accounts, and starts FastAPI. See C-002 and C-003.
 See [AGENTS.md](../../AGENTS.md) for the Compose and test commands. Azure release steps await Q-011.
 
 ## Boundaries
 
-Portal roles are defined in D-014. Sign-in and concrete permissions await Q-002.
+Portal roles are defined in D-014. FastAPI enforces the dashboard roles and stores session digests and login windows in MySQL. See C-004.
+The local server uses the socket peer for IP limits. Proxy trust for deployment belongs to Unit 2.
 Public verification is required by D-007. Its response fields await Q-004.
 The [contract ledger](CONTRACTS.md) defines interfaces as they become available.

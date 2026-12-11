@@ -1,6 +1,6 @@
-# Initial database schema
+# Database schema
 
-The initial Alembic revision creates these MySQL 8.4 InnoDB tables with UTF-8 support.
+The Alembic revisions create these MySQL 8.4 InnoDB tables with UTF-8 support.
 
 ```mermaid
 erDiagram
@@ -27,6 +27,11 @@ erDiagram
         binary token_digest PK
         bigint user_id FK
         datetime expires_at
+    }
+    LOGIN_RATE_LIMITS {
+        binary bucket_key PK
+        bigint window_started_at
+        int attempts
     }
     REQUEST_TYPES {
         bigint id PK
@@ -77,5 +82,6 @@ erDiagram
 - `doc_counters` has a composite primary key on document type and registration year. The same pair is a foreign key in `documents`.
 - `documents` has a unique key on document type, registration year, and registration number. Numbers are positive and committed with their counter update.
 - `holidays` stores dated exclusions. Working-day calculations also accept academic closures as date inputs.
+- `login_rate_limits` stores hashed account and IP bucket keys and their current attempt windows.
 
-The [initial revision](../backend/alembic/versions/0001_initial_application_schema.py) is the source for concrete column definitions and constraints.
+See the [initial revision](../backend/alembic/versions/0001_initial_application_schema.py) and the [login rate-limit revision](../backend/alembic/versions/0002_login_rate_limits.py) for column definitions and constraints.

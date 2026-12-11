@@ -121,3 +121,13 @@ auth_sessions = sa.Table(
     mysql_engine="InnoDB",
     mysql_charset="utf8mb4",
 )
+
+login_rate_limits = sa.Table(
+    "login_rate_limits",
+    metadata,
+    sa.Column("bucket_key", sa.BINARY(32), primary_key=True),
+    sa.Column("window_started_at", sa.BigInteger, nullable=False),
+    sa.Column("attempts", sa.Integer, nullable=False),
+    mysql_engine="InnoDB",
+    mysql_charset="utf8mb4",
+)

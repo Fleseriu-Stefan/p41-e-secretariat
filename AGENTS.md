@@ -91,8 +91,10 @@ React, TypeScript, Vite, FastAPI, MySQL 8.4, SQLAlchemy, Alembic, Docker Compose
 | Check | Command or status |
 |---|---|
 | Ledger lint | `python3 docs/agents/tools/ledger-lint.py` |
-| Local database and migration | Fill the root `.env` from `.env.example`, then run `docker compose up`. The backend service applies Alembic and exits in slice 1a. |
+| Local API and database | Fill the root `.env` from `.env.example`, then run `docker compose up`. Compose waits for MySQL, applies Alembic, seeds accounts, and starts FastAPI. |
+| Health | `curl --fail http://127.0.0.1:8000/api/health` |
 | Tests | Use the disposable MySQL procedure below. |
+| Dependency audit | With pip-audit installed, run `python .github/scripts/audit_dependencies.py backend/requirements-dev.txt`. |
 | Frontend build and type-check | Pending the frontend scaffold. See Q-009. |
 | Screenshots | Not run: the UI and capture command have yet to be defined. See Q-010. |
 

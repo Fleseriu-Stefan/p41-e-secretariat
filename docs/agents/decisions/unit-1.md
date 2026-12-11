@@ -69,3 +69,35 @@
 - **Evidence:** Project owner's Unit 1 plan approval in chat, proposal G.
 - **Source:** user · confidence high
 - **Confirmed:** 2026-12-10
+
+## D-027 · MySQL login rate limiting
+
+- **Status:** approved
+- **Rule:** Store login attempt counters in MySQL for each normalized account and client IP. Return HTTP 429 when either limit is reached.
+- **Why:** The limiter must work across processes and restarts.
+- **Evidence:** Project owner's Lab 2 checklist. See `backend/app/rate_limits.py` for the five-attempt, fifteen-minute windows.
+- **Source:** user · confidence high
+
+## D-028 · Environment-only account seeding
+
+- **Status:** approved
+- **Rule:** Seed one test account per role in development. Source seed passwords from the environment and abort app startup if any required secret is missing.
+- **Why:** Developers and tests need all four role accounts without committed credentials.
+- **Evidence:** Project owner's Lab 2 checklist and `backend/app/settings.py`.
+- **Source:** user · confidence high
+
+## D-029 · API browser security
+
+- **Status:** approved
+- **Rule:** Set an API content security policy with frame-ancestors and X-Content-Type-Options. Set HSTS in production. Allow credentialed CORS from the configured application origin.
+- **Why:** The browser should restrict framing, MIME sniffing, and cross-origin access to the API.
+- **Evidence:** Project owner's Lab 2 checklist and `backend/app/main.py`.
+- **Source:** user · confidence high
+
+## D-030 · Python dependency audit gate
+
+- **Status:** approved
+- **Rule:** Run pip-audit in CI and fail on high and critical vulnerabilities.
+- **Why:** Known severe vulnerabilities in the backend dependencies must block CI.
+- **Evidence:** Project owner's Lab 2 checklist and `.github/scripts/audit_dependencies.py`.
+- **Source:** user · confidence high

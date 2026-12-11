@@ -42,5 +42,9 @@
 - D-024 · Working-day calendar semantics
 - D-025 · Disposable MySQL in CI
 - D-026 · First UI baseline
+- D-027 · MySQL login rate limiting
+- D-028 · Environment-only account seeding
+- D-029 · API browser security
+- D-030 · Python dependency audit gate
 
 ---

@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
+from os import getenv
 from secrets import token_urlsafe
 from uuid import uuid4
 
@@ -24,7 +25,10 @@ def environment(mysql_engine):
         "app_origin": ORIGIN,
         "cookie_secure": False,
         "admin_email": f"{uuid4().hex}@example.invalid",
-        **{f"{role}_password": token_urlsafe(24) for role in ROLES},
+        **{
+            f"{role}_password": getenv(f"{role.upper()}_PASSWORD") or token_urlsafe(24)
+            for role in ROLES
+        },
     }
 
 
@@ -128,6 +132,17 @@ def test_bad_password_and_unknown_email_share_the_same_response(api, environment
     assert first.json() == second.json()
 
 
+def test_invalid_login_payload_does_not_echo_password(api, environment):
+    response = login(api, environment["admin_email"], "x" * 1025)
+    assert response.status_code == 422
+    assert response.json() == {"detail": "Invalid request."}
+
+
+def test_mysql_collation_does_not_allow_an_alternate_account_key(api, environment):
+    email = "stúdent@example.invalid"
+    assert login(api, email, environment["student_password"]).status_code == 401
+
+
 @pytest.mark.parametrize("extra_headers", ({}, {"Origin": "https://other.invalid"}))
 def test_login_and_logout_check_origin(api, environment, extra_headers):
     payload = {"email": environment["admin_email"], "password": environment["admin_password"]}
@@ -195,6 +210,8 @@ def test_production_hsts_and_secure_cookie(api_database, environment):
         assert response.status_code == 200
         assert "Secure" in response.headers["Set-Cookie"]
         assert response.headers["Strict-Transport-Security"] == "max-age=31536000"
+
+
 def test_health_returns_503_when_database_fails_after_startup(api_database, environment, monkeypatch):
     from sqlalchemy.exc import OperationalError
 

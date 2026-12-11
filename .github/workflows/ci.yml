@@ -18,15 +18,34 @@ jobs:
       - run: python3 docs/agents/tools/ledger-lint.py
 
   pytest:
-    name: Backend unit tests
+    name: Backend pytest on MySQL 8.4
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Run backend unit tests
+      - name: Run pytest against a disposable Compose database
+        env:
+          COMPOSE_PROJECT_NAME: p41-ci-${{ github.run_id }}-${{ github.run_attempt }}
+          MYSQL_DATABASE: p41_ci_test
         run: |
-          cd backend
-          python3 -m venv "$RUNNER_TEMP/p41-test-venv"
-          "$RUNNER_TEMP/p41-test-venv/bin/python" -m pip install -r requirements-dev.txt
-          "$RUNNER_TEMP/p41-test-venv/bin/python" -m pytest -m 'not mysql'
+          export MYSQL_PASSWORD="$(openssl rand -hex 24)"
+          export MYSQL_ROOT_PASSWORD="$(openssl rand -hex 24)"
+          trap 'docker compose down --volumes' EXIT
+          docker compose up -d --wait --wait-timeout 120 db
+          docker compose run --build --rm --no-deps backend sh -ec +            'python -m pip install -r requirements-dev.txt && python -m pytest'
+
+  audit:
+    name: Python dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pip-audit>=2.9,<3'
+      - run: python .github/scripts/audit_dependencies.py backend/requirements-dev.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
