@@ -9,6 +9,7 @@ const roleLabels = {
   admin: "Administrator",
 };
 type Role = keyof typeof roleLabels;
+type LoginField = "email" | "password";
 
 const serviceError = "Serviciul de autentificare nu este disponibil momentan. Încearcă din nou mai târziu.";
 
@@ -46,7 +47,9 @@ function LoginPage() {
   const [role, setRole] = useState<Role | null>(null);
   const [operation, setOperation] = useState<"restore" | "login" | "logout" | null>("restore");
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<LoginField, string>>>({});
   const emailInput = useRef<HTMLInputElement>(null);
+  const fieldToFocus = useRef<HTMLInputElement | null>(null);
   const refocusAfterLogout = useRef(false);
 
   useEffect(() => {
@@ -75,18 +78,38 @@ function LoginPage() {
     }
   }, [role]);
 
+  useEffect(() => {
+    fieldToFocus.current?.focus();
+    fieldToFocus.current = null;
+  }, [fieldErrors]);
+
+  function clearFieldError(field: LoginField) {
+    setFieldErrors((current) => current[field] ? { ...current, [field]: undefined } : current);
+  }
+
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (operation) return;
     const form = event.currentTarget;
-    const fields = new FormData(form);
-    setOperation("login");
+    const email = form.elements.namedItem("email") as HTMLInputElement;
+    const password = form.elements.namedItem("password") as HTMLInputElement;
+    const errors: Partial<Record<LoginField, string>> = {};
+    if (!email.value.trim()) errors.email = "Completează adresa de e-mail.";
+    else if (email.validity.typeMismatch) errors.email = "Adresa de e-mail nu este validă.";
+    if (!password.value) errors.password = "Completează parola.";
+
+    const invalidField = errors.email ? email : errors.password ? password : null;
     setError(null);
+    fieldToFocus.current = invalidField;
+    setFieldErrors(errors);
+    if (invalidField) return;
+
+    setOperation("login");
     try {
       const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: fields.get("email"), password: fields.get("password") }),
+        body: JSON.stringify({ email: email.value.trim(), password: password.value }),
       });
       if (!response.ok) {
         setError(loginError(response));
@@ -144,14 +167,35 @@ function LoginPage() {
               </button>
             </div>
           ) : (
-            <form method="post" onSubmit={signIn} aria-busy={operation !== null}>
+            <form method="post" noValidate onSubmit={signIn} aria-busy={operation !== null}>
               <div className="field">
                 <label htmlFor="email">Adresă de e-mail</label>
-                <input ref={emailInput} id="email" name="email" type="email" autoComplete="username" required />
+                <input
+                  ref={emailInput}
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="username"
+                  required
+                  aria-invalid={fieldErrors.email ? true : undefined}
+                  aria-describedby={fieldErrors.email ? "email-error" : undefined}
+                  onChange={() => clearFieldError("email")}
+                />
+                {fieldErrors.email && <p id="email-error" className="message error" role="alert">{fieldErrors.email}</p>}
               </div>
               <div className="field">
                 <label htmlFor="password">Parolă</label>
-                <input id="password" name="password" type="password" autoComplete="current-password" required />
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  aria-invalid={fieldErrors.password ? true : undefined}
+                  aria-describedby={fieldErrors.password ? "password-error" : undefined}
+                  onChange={() => clearFieldError("password")}
+                />
+                {fieldErrors.password && <p id="password-error" className="message error" role="alert">{fieldErrors.password}</p>}
               </div>
               {errorMessage}
               <button type="submit" disabled={operation !== null} aria-describedby={error ? "login-error" : undefined}>
