@@ -28,6 +28,8 @@ The public origin is `https://esecretariat-ulbs.duckdns.org`. CompanyWatch's Cad
 
 A push to `main` triggers deployment after ledger lint, MySQL pytest, dependency audit, and frontend verification succeed. The VM serializes releases, fetches `main`, and deploys the exact tested head. It skips revisions already superseded by a newer head. If a database exists, verify a backup before a release that changes the schema.
 
+Revision `0003` preserves existing document identifiers and converts compatible registration history to the annual register. It stops before changing the schema when an existing year's numbers cannot form a gap-free sequence. Downgrade to `0002` requires each populated year to have a single document type with a gap-free sequence. If downgrade is blocked, follow the backup and write-pause procedure below.
+
 The production Compose overlay removes the development port bindings. MySQL keeps its named volume and starts with a 256 MiB InnoDB buffer pool. The backend runs Alembic before starting FastAPI. The production frontend serves the built files on the private network.
 
 The VM runs `scripts/smoke.sh <url>` with server-side credentials. It reports health, the login page, an unauthenticated protected route, and the four role logins. Any failure makes the job fail.

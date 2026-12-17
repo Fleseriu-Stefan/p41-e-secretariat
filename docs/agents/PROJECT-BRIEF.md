@@ -9,13 +9,13 @@ The study program is Multimedia Systems Engineering (Ingineria Sistemelor Multim
 - Support student certificates, re-examination, scholarships, credit equivalence, and card duplicates.
 - Give request types configurable forms and approval workflows.
 - Let users track request status and its full history. Send notifications.
-- Generate PDF certificates and decisions with a sequential registration number per document type and year.
+- Generate PDF certificates and decisions with sequential numbers in the shared register for each calendar year (D-036).
 - Keep registration numbers gap-free under concurrent issuance and provide a public verification code.
 - Count deadlines in working days using the academic calendar and Romanian legal holidays, including Orthodox Easter.
-- Import grades from CSV and store scholarship eligibility rules as data (JSON or relational tables).
+- Import grades from a UMS CSV export (D-042) and store scholarship eligibility rules as data (JSON or relational tables).
 - Rank students with tie-breaks and show each student an explanation.
 - Provide a secretariat work queue with bulk actions, counter appointment slots, and an FAQ.
-- Support student, secretary, approver (dean), and admin roles.
+- Support student, secretary, approver, and admin roles. The approver represents the dean or the responsible commission for the workflow (D-037).
 
 ## Technology and delivery
 
@@ -25,4 +25,4 @@ The study program is Multimedia Systems Engineering (Ingineria Sistemelor Multim
 - Use pytest for tests. Run tests and the ledger linter in GitHub Actions.
 - Write the UI in Romanian and the docs and code in English.
 
-Source: project brief supplied by the student on 2026-12-10.
+Source: project brief supplied by the student on 2026-12-10, updated to reflect the approved decisions cited above.

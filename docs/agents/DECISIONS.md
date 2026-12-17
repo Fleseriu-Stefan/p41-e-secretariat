@@ -22,9 +22,9 @@
 
 ### [Documents and deadlines](decisions/documents-and-deadlines.md)
 - D-005 · PDF issuance
-- D-006 · Gap-free document registration
 - D-007 · Public document verification
 - D-008 · Working-day deadlines
+- D-036 · Shared calendar-year document register
 
 ### [Requests](decisions/requests.md)
 - D-001 · Supported request types
@@ -33,18 +33,23 @@
 - D-004 · Request notifications
 - D-012 · Secretariat queue and bulk actions
 - D-013 · Appointments and FAQ
-- D-014 · Portal roles
+- D-037 · Portal roles and workflow approvers
+- D-040 · Scheduled exam required for re-examination
+- D-041 · Equivalence commission and conditional course sheet
+- D-043 · Student certificate availability and sign-off
+- D-044 · FAQ topics
 
 ### [Scholarship](decisions/scholarship.md)
-- D-009 · Grades CSV import
 - D-010 · Scholarship rules as data
 - D-011 · Scholarship ranking and explanations
+- D-038 · Scholarship commission validation
+- D-039 · First-year scholarship ranking
+- D-042 · Grade import from UMS exports
 
 ### [Unit 1](decisions/unit-1.md)
 - D-020 · Local application runtime
 - D-021 · Local identity and server sessions
 - D-022 · Initial request database schema
-- D-023 · Transactional document number allocation
 - D-024 · Working-day calendar semantics
 - D-025 · Disposable MySQL in CI
 - D-027 · MySQL login rate limiting

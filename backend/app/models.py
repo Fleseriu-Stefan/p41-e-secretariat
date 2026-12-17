@@ -72,10 +72,9 @@ request_events = sa.Table(
 doc_counters = sa.Table(
     "doc_counters",
     metadata,
-    sa.Column("document_type", sa.String(64, collation="utf8mb4_bin"), primary_key=True),
     sa.Column("registration_year", sa.Integer, primary_key=True),
     sa.Column("last_number", sa.BigInteger, nullable=False),
-    sa.CheckConstraint("last_number >= 0", name="ck_doc_counters_last_number"),
+    sa.CheckConstraint("last_number >= 0", name="ck_doc_counters_annual_last_number"),
     mysql_engine="InnoDB",
     mysql_charset="utf8mb4",
 )
@@ -91,12 +90,12 @@ documents = sa.Table(
     sa.Column("verification_code", sa.String(64, collation="utf8mb4_bin"), nullable=False, unique=True),
     sa.Column("registered_at", sa.DateTime, nullable=False, server_default=sa.func.now()),
     sa.ForeignKeyConstraint(
-        ("document_type", "registration_year"),
-        ("doc_counters.document_type", "doc_counters.registration_year"),
+        ("registration_year",),
+        ("doc_counters.registration_year",),
         name="fk_documents_registration_scope",
     ),
     sa.UniqueConstraint(
-        "document_type", "registration_year", "registration_number", name="uq_documents_registration"
+        "registration_year", "registration_number", name="uq_documents_registration"
     ),
     sa.CheckConstraint("registration_number > 0", name="ck_documents_registration_number"),
     mysql_engine="InnoDB",

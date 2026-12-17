@@ -39,7 +39,7 @@ def insert_document(session, request_id, document_type, year, number, verificati
 
 def register(engine, request_id, document_type, year, verification_code):
     with Session(engine) as session, session.begin():
-        number = next_document_number(document_type, year, session=session)
+        number = next_document_number(year, session=session)
         insert_document(session, request_id, document_type, year, number, verification_code)
     return number
 
@@ -59,7 +59,7 @@ def test_twenty_writers_allocate_gap_free_numbers_on_first_use(mysql_engine, req
         with Session(mysql_engine) as session, session.begin():
             session.connection()
             start.wait()
-            number = next_document_number(document_type, year, session=session)
+            number = next_document_number(year, session=session)
             insert_document(session, request_id, document_type, year, number, uuid4().hex)
 
     with ThreadPoolExecutor(max_workers=20) as executor:
@@ -96,7 +96,7 @@ def test_rollback_of_first_allocation_and_calendar_year_reset(mysql_engine, requ
     year = registration_year
     with Session(mysql_engine) as session:
         session.begin()
-        assert next_document_number("certificate", year, session=session) == 1
+        assert next_document_number(year, session=session) == 1
         insert_document(session, request_id, "certificate", year, 1, uuid4().hex)
         session.rollback()
 
@@ -108,10 +108,10 @@ def test_rollback_of_first_allocation_and_calendar_year_reset(mysql_engine, requ
 def test_database_rejects_duplicate_number_across_types(mysql_engine, request_id, registration_year):
     year = registration_year
     with Session(mysql_engine) as session, session.begin():
-        assert next_document_number("certificate", year, session=session) == 1
+        assert next_document_number(year, session=session) == 1
         insert_document(session, request_id, "certificate", year, 1, uuid4().hex)
 
     with pytest.raises(IntegrityError, match="uq_documents_registration"):
         with Session(mysql_engine) as session, session.begin():
-            next_document_number("decision", year, session=session)
+            next_document_number(year, session=session)
             insert_document(session, request_id, "decision", year, 1, uuid4().hex)

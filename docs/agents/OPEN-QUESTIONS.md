@@ -26,9 +26,9 @@
 ## Q-001 · Request policy and workflow configuration
 
 - **Status:** open
-- **Blocks:** Form fields, validation, transitions, approver assignment, and how changes affect submitted requests.
+- **Blocks:** Form fields, remaining validations, transitions, remaining approver assignments, and how changes affect submitted requests. Re-examination schedule source and ownership and the exact conditions that require a course sheet are open.
 - **Who answers:** Project owner
-- **Confirmed:** 2026-12-10
+- **Answer (interview):** D-037 and D-040 through D-043 record known approval and request rules.
 
 ## Q-002 · Identity and permissions
 
@@ -47,24 +47,23 @@
 ## Q-004 · Document issuance and public verification
 
 - **Status:** open
-- **Blocks:** Number formatting, registration year boundary, issuance and cancellation rules, PDF templates, and public response fields.
+- **Blocks:** Number formatting, issuance and cancellation rules, PDF templates, and public response fields.
 - **Who answers:** Project owner
-- **Answer (Unit 1):** The registration transaction is approved in D-023. Number formatting, registration year boundary, issuance and cancellation policy, and public verification details are open.
-- **Confirmed:** 2026-12-10
+- **Answer (Unit 1):** D-036 supersedes D-023 and fixes the registration year to the calendar year. Number formatting, issuance and cancellation policy, and public verification details are open.
 
 ## Q-005 · Working-day calendar and cutoff rules
 
 - **Status:** open
-- **Blocks:** Official academic-calendar inputs, institution-specific exclusions, cutoff times, and request-specific durations.
+- **Blocks:** Official academic-calendar inputs, institution-specific exclusions, cutoff times, and deadlines per request type.
 - **Who answers:** Project owner
-- **Answer (Unit 1):** Date arithmetic and Orthodox holidays are approved in D-024. Official academic-calendar sources, cutoff times, and request-specific durations are open.
-- **Confirmed:** 2026-12-10
+- **Answer (Unit 1):** Date arithmetic and Orthodox holidays are approved in D-024. Official academic-calendar sources, cutoff times, and deadlines per request type are open.
 
 ## Q-006 · Scholarship inputs, rules, and ranking
 
 - **Status:** open
-- **Blocks:** CSV field definitions, data import rules, eligibility thresholds, tie-break order, and explanation content.
+- **Blocks:** UMS CSV field definitions, import rules, eligibility thresholds, tie-break order, and explanation content.
 - **Who answers:** Project owner
+- **Answer (interview):** D-038, D-039, and D-042 record commission validation, first-year ranking, and the grades source. Tie-break order awaits the official ULBS scholarship regulation.
 
 ## Q-007 · Secretariat queue and appointments
 
@@ -77,6 +76,7 @@
 - **Status:** open
 - **Blocks:** Who edits the FAQ and which answers to publish.
 - **Who answers:** Project owner
+- **Answer (interview):** D-044 establishes the initial FAQ topics.
 
 ## Q-009 · App layout and verification commands
 

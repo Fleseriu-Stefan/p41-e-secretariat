@@ -32,13 +32,12 @@
 
 ## D-023 · Transactional document number allocation
 
-- **Status:** approved
+- **Status:** superseded-by D-036
 - **Date:** 2026-12-10
 - **Rule:** In the caller's transaction, upsert the per-type and per-year counter at zero, lock it with SELECT FOR UPDATE, then increment. Commit the counter and matching document together. Enforce uniqueness on type, year, and number. Keep committed numbers occupied.
 - **Why:** Concurrent issuance and failed writes must preserve a gap-free sequence.
 - **Evidence:** Project owner's Unit 1 plan approval in chat, proposal D.
 - **Source:** user · confidence high
-- **Confirmed:** 2026-12-10
 
 ## D-024 · Working-day calendar semantics
 

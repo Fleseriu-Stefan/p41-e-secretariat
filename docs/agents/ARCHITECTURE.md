@@ -34,8 +34,8 @@ Portal and public verification users
 ## Planned data flows
 
 1. A student submits a request using its configured form. The request moves through its approval workflow with full status history.
-2. On document issuance, the system allocates a registration number within its type and year. The issued document has a public verification code.
-3. Grade CSV data feeds scholarship evaluation and tie-break ranking. Students can see their eligibility explanation.
+2. On document issuance, the system allocates a number in the shared calendar-year register. The issued document has a public verification code.
+3. A UMS CSV export feeds scholarship eligibility and ranking. The scholarship commission validates the list through the approver role. Students can see their eligibility explanation.
 4. The secretariat uses the queue and bulk actions to process requests. Students use appointment slots to book counter visits.
 
 ## State and storage
