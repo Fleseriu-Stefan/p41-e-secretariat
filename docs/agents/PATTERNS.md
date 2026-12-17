@@ -7,6 +7,7 @@
 
 ## Index
 - PATTERN-001 · Initialize a counter before locking it · candidate
+- PATTERN-002 · Check register compatibility before MySQL DDL · candidate
 
 ---
 
@@ -17,4 +18,13 @@
 - **How:** Upsert the composite key, then select that existing row for update in the caller's transaction.
 - **Example:** `backend/app/document_numbers.py` and the 20-writer case in `backend/tests/test_document_numbers.py`.
 - **Why:** The unique key serializes initialization and the transaction keeps the increment with the registered document.
+- **Source:** code · confidence high
+
+## PATTERN-002 · Check register compatibility before MySQL DDL
+
+- **Status:** candidate
+- **Use when:** A migration changes the uniqueness scope of persistent identifiers on MySQL.
+- **How:** Check persisted identifiers and counters against the new scope before DDL, and report the first incompatible scope.
+- **Example:** `backend/alembic/versions/0003_shared_annual_register.py` checks whether each year can form a gap-free shared register.
+- **Why:** MySQL DDL implicitly commits. Checking first lets an operator resolve incompatible history while the original schema is intact.
 - **Source:** code · confidence high

@@ -58,14 +58,13 @@ erDiagram
         datetime occurred_at
     }
     DOC_COUNTERS {
-        string document_type PK
         int registration_year PK
         bigint last_number
     }
     DOCUMENTS {
         bigint id PK
         bigint request_id FK
-        string document_type FK
+        string document_type
         int registration_year FK
         bigint registration_number
         string verification_code UK
@@ -79,9 +78,9 @@ erDiagram
 
 - `users.role` accepts `student`, `secretary`, `approver`, and `admin`.
 - `request_events` keeps status history in ID order within each request. The first event can omit the previous status.
-- `doc_counters` has a composite primary key on document type and registration year. The same pair is a foreign key in `documents`.
-- `documents` has a unique key on document type, registration year, and registration number. Numbers are positive and committed with their counter update.
+- `doc_counters` has one row per calendar year. The year is a foreign key in `documents`.
+- `documents` has a unique key on registration year and registration number. Numbers are positive and committed with their counter update.
 - `holidays` stores dated exclusions. Working-day calculations also accept academic closures as date inputs.
 - `login_rate_limits` stores hashed account and IP bucket keys and their current attempt windows.
 
-See the [initial revision](../backend/alembic/versions/0001_initial_application_schema.py) and the [login rate-limit revision](../backend/alembic/versions/0002_login_rate_limits.py) for column definitions and constraints.
+See the [initial revision](../backend/alembic/versions/0001_initial_application_schema.py), the [login rate-limit revision](../backend/alembic/versions/0002_login_rate_limits.py), and the [shared register revision](../backend/alembic/versions/0003_shared_annual_register.py) for column definitions and constraints.

@@ -58,10 +58,59 @@
 
 ## D-014 · Portal roles
 
-- **Status:** approved
+- **Status:** superseded-by D-037
 - **Date:** 2026-12-10
 - **Rule:** Support student, secretary, approver (dean), and admin roles.
 - **Why:** The brief distinguishes applicants, handlers, approvers, and administrators.
 - **Evidence:** `docs/agents/PROJECT-BRIEF.md:18`
 - **Source:** user · confidence high
-- **Confirmed:** 2026-12-10
+
+## D-037 · Portal roles and workflow approvers
+
+- **Status:** approved
+- **Date:** 2026-12-17
+- **Rule:** Support student, secretary, approver, and admin roles. The approver role represents the dean or the responsible commission according to the approval workflow.
+- **Why:** The same application role supports the decision-makers identified for different workflows.
+- **Evidence:** Interview answers 2, 4, and 7 (INTERVIEW.md:13, INTERVIEW.md:19, INTERVIEW.md:28).
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-17
+
+## D-040 · Scheduled exam required for re-examination
+
+- **Status:** approved
+- **Date:** 2026-12-17
+- **Rule:** Accept a re-examination request only when an exam date is scheduled for its selected discipline. Store this condition as a rule in the request type configuration.
+- **Why:** The secretariat adds students to the examination list when the exam is scheduled.
+- **Evidence:** Interview answer 6 (INTERVIEW.md:25).
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-17
+
+## D-041 · Equivalence commission and conditional course sheet
+
+- **Status:** approved
+- **Date:** 2026-12-17
+- **Rule:** Route credit equivalence to the equivalence commission through the approver role for review of the student's academic record. Require the course sheet (fișa disciplinei) as an attachment when the configured condition applies. The trigger cases are tracked in Q-001.
+- **Why:** The commission bases its review on academic records and requests the course sheet in specific cases.
+- **Evidence:** Interview answer 7 (INTERVIEW.md:28).
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-17
+
+## D-043 · Student certificate availability and sign-off
+
+- **Status:** approved
+- **Date:** 2026-12-17
+- **Rule:** Accept student certificate requests throughout the year and include the dean's sign-off in the approval workflow. Track deadline durations in Q-005.
+- **Why:** The secretariat receives these requests year-round and the dean signs the certificates.
+- **Evidence:** Interview answers 1 and 2 (INTERVIEW.md:10, INTERVIEW.md:13).
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-17
+
+## D-044 · FAQ topics
+
+- **Status:** approved
+- **Date:** 2026-12-17
+- **Rule:** Include general questions about academic standing and regulations in the FAQ. Track the specific content and ownership in Q-008.
+- **Why:** The secretariat identifies these as the most frequent topics.
+- **Evidence:** Interview answer 10 (INTERVIEW.md:37).
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-17

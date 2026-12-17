@@ -22,10 +22,10 @@ _Avoid_ as a synonym: pipeline.
 **Status history** (noun) — The full record of changes in a request's status.
 _Avoid_ as a synonym: activity feed.
 
-**Approver** (noun) — The dean role responsible for approval decisions.
+**Approver** (noun) — The role that represents the dean or responsible commission in an approval workflow.
 _Avoid_ as a synonym: moderator.
 
-**Registration number** (noun) — The sequential identifier within a document type and registration year.
+**Registration number** (noun) — The sequential identifier in the shared register for a calendar year.
 _Avoid_ as a synonym: request ID.
 
 **Verification code** (noun) — The public code used to verify an issued document.
