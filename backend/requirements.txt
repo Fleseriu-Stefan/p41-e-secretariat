@@ -6,3 +6,7 @@ PyMySQL[rsa]>=1.1,<2
 python-dateutil>=2.9,<3
 SQLAlchemy>=2.0,<2.1
 uvicorn>=0.35,<1
+azure-storage-blob>=12.28,<13
+Pillow>=12.2,<13
+pypdf>=6.10,<7
+python-multipart>=0.0.26,<1

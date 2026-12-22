@@ -30,7 +30,7 @@
 - **Blocks:** Remaining request policies outside the Unit 3 configuration. The faculty's confirmation of the course-sheet trigger is tracked in Q-012.
 - **Who answers:** Project owner
 - **Answer (interview):** D-037 and D-040 through D-043 record known approval and request rules.
-- **Answer (Unit 3, 2026-12-22):** The secretary maintains a discipline-and-date exam schedule in the portal. Seed sample entries for demonstration. The equivalence form asks for discipline, originating institution and program, credits, and grade. Students complete a profile once with faculty, program, study year, group, matriculation number, average, and credits. Prefill requests from that profile. A submitted request keeps the workflow it started with.
+- **Answer (Unit 3, 2026-12-22):** The secretary maintains a discipline-and-date exam schedule in the portal. Seed sample entries for demonstration. The equivalence form asks for discipline, originating institution and program, credits, and grade. Students complete a profile once with faculty, program, study year, group, matriculation number, average, and credits. Prefill requests from that profile. A submitted request keeps its workflow, profile snapshot, account name, and scheduled exam date. Faculty, program, study cycle, domain, and year come from configured choices. Average and credits are self-declared. Normalize discipline names for duplicate detection and accept only current or future exam dates.
 
 ## Q-002 · Identity and permissions
 
@@ -52,7 +52,7 @@
 - **Blocks:** Number formatting, issuance and cancellation rules, PDF templates, and public response fields.
 - **Who answers:** Project owner
 - **Answer (Unit 1):** D-036 supersedes D-023 and fixes the registration year to the calendar year. Number formatting, issuance and cancellation policy, and public verification details are open.
-- **Answer (Unit 3, 2026-12-22):** The secretary records handover or communication as the issued status. Unit 3 attachments use a private MinIO bucket in Docker Compose and five-minute presigned URLs.
+- **Answer (Unit 3, 2026-12-22):** The secretary records handover or communication as the issued status. D-047 governs Unit 3 attachments using Azure Blob Storage.
 
 ## Q-005 · Working-day calendar and cutoff rules
 
@@ -102,7 +102,7 @@
 - **Blocks:** Hostname, Compose service configuration, release process, access, and recovery.
 - **Who answers:** Project owner
 - **Answer (Azure deployment):** The owner identified the shared CompanyWatch VM and its Caddy ingress. The automatic release rules are in D-032 through D-034. Verify the Azure public IP allocation and approve the VM bootstrap before release.
-- **Answer (Unit 3, 2026-12-22):** Check available VM memory after deploying MinIO.
+- **Answer (Unit 3, 2026-12-22):** D-047 places attachment storage outside the VM. Verify a database backup before merging the schema changes.
 
 ## Q-012 · Faculty confirmation of the equivalence course-sheet trigger
 

@@ -1,0 +1,22 @@
+services:
+  backend:
+    environment:
+      AZURE_STORAGE_CONNECTION_STRING: "DefaultEndpointsProtocol=http;AccountName=p41local;AccountKey=${AZURITE_ACCOUNT_KEY:-};BlobEndpoint=http://azurite:10000/p41local;"
+      AZURE_STORAGE_CONTAINER: p41-request-files
+      AZURE_STORAGE_BROWSER_ORIGIN: "http://127.0.0.1:${AZURITE_PORT:-10000}"
+    depends_on:
+      azurite:
+        condition: service_started
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    environment:
+      AZURITE_ACCOUNTS: "p41local:${AZURITE_ACCOUNT_KEY:-}"
+    command: ["azurite-blob", "--blobHost", "0.0.0.0", "--disableProductStyleUrl", "--skipApiVersionCheck", "--silent", "--location", "/data"]
+    ports:
+      - "127.0.0.1:${AZURITE_PORT:-10000}:10000"
+    volumes:
+      - azurite_data:/data
+
+volumes:
+  azurite_data:

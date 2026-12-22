@@ -6,4 +6,9 @@
 > changed. Newest first.
 <!-- graffino-agentic:end -->
 
-No rejected proposals or findings.
+## 2026-12-22 · MinIO for Unit 3 request attachments
+
+- **Proposed:** Run MinIO on the shared Azure VM and route signed downloads through Caddy.
+- **Rejected by:** Project owner.
+- **Reason:** The upstream project is archived, the shared VM has 4 GB of RAM, and this approach changes shared Caddy routing.
+- **Approved replacement:** D-047.

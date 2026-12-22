@@ -214,9 +214,9 @@ def test_health_headers_and_cors(api):
         assert response.headers["X-Content-Type-Options"] == "nosniff"
 
 
-def test_production_hsts_and_secure_cookie(api_database, environment):
+def test_production_hsts_and_secure_cookie(api_database, environment, production_storage):
     origin = "https://p41.example.invalid"
-    settings = AppSettings(**{**environment, "app_env": "production", "app_origin": origin, "cookie_secure": True})
+    settings = AppSettings(**{**environment, **production_storage, "app_env": "production", "app_origin": origin, "cookie_secure": True})
     with TestClient(create_app(settings, api_database), base_url=origin) as client:
         response = login(client, environment["admin_email"], environment["admin_password"], origin=origin)
         assert response.status_code == 200

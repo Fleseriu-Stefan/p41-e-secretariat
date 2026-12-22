@@ -51,11 +51,13 @@ jobs:
         env:
           COMPOSE_PROJECT_NAME: p41-ci-${{ github.run_id }}-${{ github.run_attempt }}
           MYSQL_DATABASE: p41_ci_test
+          APP_ENV: development
         run: |
           export MYSQL_PASSWORD="$(openssl rand -hex 24)"
           export MYSQL_ROOT_PASSWORD="$(openssl rand -hex 24)"
+          export AZURITE_ACCOUNT_KEY="$(openssl rand -base64 48)"
           trap 'docker compose down --volumes' EXIT
-          docker compose up -d --wait --wait-timeout 120 db
+          docker compose up -d --wait --wait-timeout 120 db azurite
           docker compose run --build --rm --no-deps backend sh -ec 'python -m pip install -r requirements-dev.txt && python -m pytest'
 
   audit:

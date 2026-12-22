@@ -7,6 +7,19 @@ from alembic.config import Config
 from sqlalchemy import insert, text
 
 
+@pytest.fixture
+def production_storage():
+    from base64 import b64encode
+    from secrets import token_bytes
+
+    key = b64encode(token_bytes(48)).decode()
+    return {
+        "azure_storage_connection_string": f"DefaultEndpointsProtocol=https;AccountName=p41test;AccountKey={key};",
+        "azure_storage_container": "p41-request-files",
+        "azure_storage_browser_origin": "",
+    }
+
+
 @pytest.fixture(scope="session")
 def mysql_engine():
     from app.db import DatabaseSettings, create_database_engine

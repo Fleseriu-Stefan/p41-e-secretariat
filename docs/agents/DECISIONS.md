@@ -12,6 +12,7 @@
 - D-035 · P41 MySQL buffer pool on the shared VM
 - D-033 · Automatic release from main
 - D-034 · Live smoke checks and release recovery
+- D-047 · Private request attachment storage
 
 ### [Delivery](decisions/delivery.md)
 - D-015 · Frontend stack

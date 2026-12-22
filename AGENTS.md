@@ -91,7 +91,7 @@ React, TypeScript, Vite, FastAPI, MySQL 8.4, SQLAlchemy, Alembic, Docker Compose
 | Check | Command or status |
 |---|---|
 | Ledger lint | `python3 docs/agents/tools/ledger-lint.py` |
-| Local app | Fill the root `.env` from `.env.example`, then run `docker compose up --build`. Visit `http://localhost:5173`. |
+| Local app | Fill the root `.env` from `.env.example` and generate a local Azurite key with `openssl rand -base64 48`. Then run `docker compose up --build`. Visit `http://localhost:5173`. |
 | Health | `curl --fail http://localhost:5173/api/health` |
 | Tests | Use the disposable MySQL procedure below. |
 | Dependency audit | With pip-audit installed, run `python .github/scripts/audit_dependencies.py backend/requirements-dev.txt`. |
@@ -103,7 +103,8 @@ With the root `.env` populated, run the following in a fresh shell.
 
 ```bash
 export COMPOSE_PROJECT_NAME=p41-local-tests MYSQL_DATABASE=p41_local_test
-docker compose up -d --wait db
+export AZURITE_ACCOUNT_KEY=$(openssl rand -base64 48) APP_ENV=development AZURITE_PORT=0
+docker compose up -d --wait db azurite
 docker compose run --build --rm --no-deps backend sh -ec 'python -m pip install -r requirements-dev.txt && python -m pytest'
 docker compose down --volumes
 ```

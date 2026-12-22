@@ -17,8 +17,10 @@ from app.auth import (
     new_session,
     revoke_session,
     seed_accounts,
-    session_role,
+    session_account,
 )
+from app.attachments import BlobStorage
+from app.request_routes import install_request_routes
 from app.db import create_database_engine
 from app.rate_limits import login_retry_after
 from app.settings import AppSettings, Role
@@ -53,6 +55,7 @@ class SecurityHeaders:
 def create_app(settings: AppSettings | None = None, engine: Engine | None = None) -> ASGIApp:
     settings = settings if settings is not None else AppSettings()
     database = engine if engine is not None else create_database_engine(settings)
+    storage = BlobStorage(settings) if settings.azure_storage_connection_string.get_secret_value() else None
     production = settings.app_env == "production"
     cookie_options = {"path": "/api", "secure": settings.cookie_secure, "httponly": True, "samesite": "lax"}
 
@@ -62,6 +65,8 @@ def create_app(settings: AppSettings | None = None, engine: Engine | None = None
             seed_accounts(database, settings)
             yield
         finally:
+            if storage is not None:
+                storage.close()
             if engine is None:
                 database.dispose()
 
@@ -75,11 +80,14 @@ def create_app(settings: AppSettings | None = None, engine: Engine | None = None
         if request.headers.getlist("origin") != [settings.app_origin]:
             raise HTTPException(403, detail="Origin not allowed.")
 
-    def current_role(token: Annotated[str | None, Cookie(alias=SESSION_COOKIE)] = None) -> str:
-        role = session_role(database, token) if token else None
-        if role is None:
+    def current_account(token: Annotated[str | None, Cookie(alias=SESSION_COOKIE)] = None):
+        account = session_account(database, token) if token else None
+        if account is None:
             raise HTTPException(401, detail="Authentication required.")
-        return role
+        return account
+
+    def current_role(account=Depends(current_account)) -> str:
+        return account.role
 
     @app.get("/api/health")
     def health():
@@ -123,6 +131,8 @@ def create_app(settings: AppSettings | None = None, engine: Engine | None = None
         if role != user_role:
             raise HTTPException(403, detail="Role not allowed.")
         return {"role": role}
+
+    install_request_routes(app, database, current_account, require_origin, storage)
 
     cors = CORSMiddleware(
         app,

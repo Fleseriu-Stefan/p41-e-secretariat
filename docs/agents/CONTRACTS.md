@@ -13,6 +13,7 @@
 - C-002 · Local database environment · provided
 - C-003 · Application security environment · provided
 - C-004 · Health and identity API · provided
+- C-005 · Request attachment storage environment · provided
 
 ---
 
@@ -58,6 +59,16 @@
 - **Rules:** Login and logout require the configured Origin. Login sets an eight-hour `p41_session` cookie and logout clears it. Missing authentication or invalid credentials get HTTP 401. Wrong roles or origins get HTTP 403. A limit breach gets HTTP 429 with `Retry-After` in seconds.
 - **Evidence:** `backend/app/main.py`, `backend/app/auth.py`, and `backend/tests/test_auth.py`.
 - **Source:** code · confidence high
+
+### C-005 · Request attachment storage environment
+
+- **Status:** approved
+- **Interface:** `AZURE_STORAGE_CONNECTION_STRING` and `AZURE_STORAGE_CONTAINER` configure the backend.
+- **Consumers:** `backend/app/settings.py`, `backend/app/attachments.py`, local and production Compose, and the VM runbook.
+- **Shape:** Production requires an HTTPS Shared Key connection string and the private `p41-request-files` container. Development Compose builds a local connection from `AZURITE_ACCOUNT_KEY` and advertises a loopback browser origin.
+- **Rules:** Scope SAS links to one blob and read-only access for five minutes. Do not write connection values or SAS query strings to logs.
+- **Evidence:** D-047.
+- **Source:** user · confidence high
 
 ## Consumed
 
