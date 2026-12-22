@@ -114,3 +114,13 @@
 - **Evidence:** Interview answer 10 (INTERVIEW.md:37).
 - **Source:** user · confidence high
 - **Confirmed:** 2026-12-17
+
+## D-045 · Physical submission of sensitive identifiers
+
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Rule:** The portal never solicits or accepts CNP, identity-card series or number, or bank-account details. Where a paper form calls for these details, render the read-only text „se completează la depunerea fizică”. Exclude them from online consent copy and accepted payloads. Reject unexpected fields without echoing their values. Keep identity and banking documents outside the attachment flow.
+- **Why:** The source forms cover physical submission. The teaching portal needs only the data used in its online workflows.
+- **Evidence:** Project owner's Unit 3 plan approval and `FORMS.md`.
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-22

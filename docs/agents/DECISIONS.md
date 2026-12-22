@@ -38,6 +38,7 @@
 - D-041 · Equivalence commission and conditional course sheet
 - D-043 · Student certificate availability and sign-off
 - D-044 · FAQ topics
+- D-045 · Physical submission of sensitive identifiers
 
 ### [Scholarship](decisions/scholarship.md)
 - D-010 · Scholarship rules as data
