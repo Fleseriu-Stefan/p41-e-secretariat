@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
+import { Portal } from "./Portal";
 import "./styles.css";
+import "./portal.css";
 
 const roleLabels = {
   student: "Student",
@@ -146,6 +148,8 @@ function LoginPage() {
     ? "Se verifică datele…"
     : operation === "restore" ? "Se verifică sesiunea…" : "Intră în cont";
 
+  if (role) return <Portal role={role} onLogout={() => void signOut()} loggingOut={operation === "logout"} error={error} />;
+
   return (
     <>
       <header className="site-header">
@@ -158,15 +162,6 @@ function LoginPage() {
         <section className="card" aria-labelledby="heading">
           <h1 id="heading">Autentificare</h1>
           <p className="subtitle">Portalul de cereri al Facultății de Inginerie</p>
-          {role ? (
-            <div className="session" aria-busy={operation === "logout"}>
-              <p className="message success" role="status">Te-ai autentificat. Rol: <strong>{roleLabels[role]}</strong>.</p>
-              {errorMessage}
-              <button type="button" onClick={signOut} disabled={operation === "logout"}>
-                {operation === "logout" ? "Se închide sesiunea…" : "Deconectare"}
-              </button>
-            </div>
-          ) : (
             <form method="post" noValidate onSubmit={signIn} aria-busy={operation !== null}>
               <div className="field">
                 <label htmlFor="email">Adresă de e-mail</label>
@@ -202,7 +197,6 @@ function LoginPage() {
                 {submitLabel}
               </button>
             </form>
-          )}
         </section>
       </main>
     </>

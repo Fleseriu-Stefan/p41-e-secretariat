@@ -159,8 +159,13 @@ def request_detail(connection, row):
         request_attachments.c.id, request_attachments.c.filename,
         request_attachments.c.content_type, request_attachments.c.size,
     ).where(request_attachments.c.request_id == row["id"]).order_by(request_attachments.c.id)).mappings()
+    profile = row["profile_snapshot"] or {}
+    labels = {
+        key: choice["label"] for key, choices in PROFILE_OPTIONS.items()
+        for choice in choices if choice["value"] == profile.get(key)
+    }
     return {
-        **summary(row), "fields": row["form_data"], "profile": row["profile_snapshot"] or {},
+        **summary(row), "fields": row["form_data"], "profile": profile, "profile_labels": labels,
         "form_schema": row["form_schema_snapshot"] or {},
         "approver": (row["workflow_snapshot"] or {}).get("approver"),
         "events": [{
