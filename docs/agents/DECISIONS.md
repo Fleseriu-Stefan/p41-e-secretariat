@@ -60,4 +60,7 @@
 - D-030 · Python dependency audit gate
 - D-031 · First login delivery
 
+### [Unit 3](decisions/unit-3.md)
+- D-046 · Admin-managed pilot accounts
+
 ---

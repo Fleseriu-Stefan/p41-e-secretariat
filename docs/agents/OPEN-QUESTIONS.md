@@ -35,7 +35,7 @@
 ## Q-002 · Identity and permissions
 
 - **Status:** open
-- **Blocks:** General account provisioning and permissions outside the confirmed Unit 1 and Unit 3 scope.
+- **Blocks:** Account provisioning and permissions outside the confirmed Unit 1 and Unit 3 scope. Pilot accounts follow D-046.
 - **Who answers:** Project owner
 - **Answer (Unit 1):** Local sign-in, session and dashboard authorization rules are approved in D-021.
 - **Answer (Unit 3, 2026-12-22):** The secretary approves re-examinations and checks both scholarship files before the scholarship commission decides. The secretary forwards certificates for dean sign-off. The equivalence commission decides credit equivalence. The secretary marks a request issued after handover or communication. One approver account represents the dean and both commissions in Unit 3. Individual approver assignments are a limitation of this unit.

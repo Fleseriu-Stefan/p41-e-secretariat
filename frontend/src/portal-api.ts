@@ -43,6 +43,8 @@ export type RequestDetails = RequestSummary & {
 export type StaffDetail = RequestDetails & { allowed_actions: Action[]; version: number };
 
 const errors: Record<string, string> = {
+  account_already_exists: "Există deja un cont cu această adresă de e-mail.",
+  account_not_found: "Contul nu mai este disponibil.",
   invalid_form_fields: "Verifică datele din formular și încearcă din nou.",
   invalid_profile_choice: "Verifică programul, ciclul și anul de studii.",
   profile_required: "Completează profilul înainte de a depune cererea.",

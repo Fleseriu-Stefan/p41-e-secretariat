@@ -55,10 +55,11 @@
 
 - **Status:** approved
 - **Interface:** `GET /api/health`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`, and `GET /api/dashboard/{role}`.
-- **Consumers:** Compose health check, pytest, and the login client in `frontend/src/main.tsx`.
+- **Consumers:** Compose health check, pytest, sign-in in `frontend/src/main.tsx`, and administration in `frontend/src/AccountAdmin.tsx`.
 - **Shape:** Health returns `200 {"status":"ok"}` or `503 {"status":"unavailable"}`. Login accepts JSON email and password. Login, me, and the dashboard return JSON role on HTTP 200. Logout returns HTTP 204.
 - **Rules:** Login and logout require the configured Origin. Login sets an eight-hour `p41_session` cookie and logout clears it. Missing authentication or invalid credentials get HTTP 401. Wrong roles or origins get HTTP 403. A limit breach gets HTTP 429 with `Retry-After` in seconds.
-- **Evidence:** `backend/app/main.py`, `backend/app/auth.py`, and `backend/tests/test_auth.py`.
+- **Pilot enrollment:** `GET /api/admin/accounts` lists accounts. `POST /api/admin/accounts` creates an account and returns the generated temporary password once. `POST /api/admin/accounts/{account_id}/temporary-password` issues a new temporary password and revokes existing sessions. These endpoints require the admin role. A valid temporary password triggers HTTP 409 with `password_change_required` and creates no session. `POST /api/auth/change-temporary-password` consumes it with the replacement password and sets the normal session cookie. Both credential routes share rate limits and Origin checks.
+- **Evidence:** `backend/app/main.py`, `backend/app/auth.py`, `backend/app/account_routes.py`, `backend/tests/test_auth.py`, and `backend/tests/test_pilot_accounts.py`.
 - **Source:** code · confidence high
 
 ### C-005 · Request attachment storage environment

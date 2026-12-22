@@ -46,30 +46,70 @@ def _digest(token: str) -> bytes:
     return sha256(token.encode()).digest()
 
 
-def new_session(engine: Engine, email: str, password: str) -> tuple[str, str] | None:
-    with engine.connect() as connection:
-        account = connection.execute(
-            select(users.c.id, users.c.role, users.c.password_hash).where(
-                users.c.email == email,
-                users.c.email.collate("utf8mb4_bin") == email,
-            )
-        ).one_or_none()
+class PasswordChangeRequired(Exception):
+    pass
+
+
+def _credentials(email):
+    return select(users.c.id, users.c.role, users.c.password_hash, users.c.temporary_password_expires_at).where(
+        users.c.email == email,
+        users.c.email.collate("utf8mb4_bin") == email,
+    )
+
+
+def _verified(account, password):
     try:
         PASSWORDS.verify(account.password_hash if account else DUMMY_HASH, password)
     except (InvalidHashError, VerificationError):
-        return None
-    if account is None:
-        return None
+        return False
+    return account is not None
+
+
+def _session_for(connection, account):
     token = token_urlsafe(32)
-    with engine.begin() as connection:
-        connection.execute(
-            insert(auth_sessions).values(
-                token_digest=_digest(token),
-                user_id=account.id,
-                expires_at=_utc_now() + timedelta(seconds=SESSION_SECONDS),
-            )
-        )
+    connection.execute(insert(auth_sessions).values(
+        token_digest=_digest(token), user_id=account.id, expires_at=_utc_now() + timedelta(seconds=SESSION_SECONDS),
+    ))
     return token, account.role
+
+
+def new_session(engine: Engine, email: str, password: str) -> tuple[str, str] | None:
+    query = _credentials(email)
+    with engine.connect() as connection:
+        account = connection.execute(query).one_or_none()
+    if not _verified(account, password):
+        return None
+    with engine.begin() as connection:
+        current = connection.execute(query.with_for_update()).one_or_none()
+        if current is None or current.password_hash != account.password_hash:
+            return None
+        if current.temporary_password_expires_at is not None:
+            if current.temporary_password_expires_at <= _utc_now():
+                return None
+            raise PasswordChangeRequired
+        return _session_for(connection, current)
+
+
+def replace_temporary_password(engine: Engine, email: str, temporary: str, replacement: str) -> tuple[str, str] | None:
+    query = _credentials(email)
+    with engine.connect() as connection:
+        account = connection.execute(query).one_or_none()
+    if not _verified(account, temporary) or account.temporary_password_expires_at is None:
+        return None
+    if account.temporary_password_expires_at <= _utc_now():
+        return None
+    replacement_hash = PASSWORDS.hash(replacement)
+    with engine.begin() as connection:
+        current = connection.execute(query.with_for_update()).one_or_none()
+        if (current is None or current.password_hash != account.password_hash
+                or current.temporary_password_expires_at is None
+                or current.temporary_password_expires_at <= _utc_now()):
+            return None
+        connection.execute(update(users).where(users.c.id == current.id).values(
+            password_hash=replacement_hash, temporary_password_expires_at=None,
+        ))
+        connection.execute(delete(auth_sessions).where(auth_sessions.c.user_id == current.id))
+        return _session_for(connection, current)
 
 
 def session_account(engine: Engine, token: str):
@@ -77,7 +117,10 @@ def session_account(engine: Engine, token: str):
         return connection.execute(
             select(users.c.id, users.c.role, users.c.display_name)
             .join(auth_sessions, auth_sessions.c.user_id == users.c.id)
-            .where(auth_sessions.c.token_digest == _digest(token), auth_sessions.c.expires_at > _utc_now())
+            .where(
+                auth_sessions.c.token_digest == _digest(token), auth_sessions.c.expires_at > _utc_now(),
+                users.c.temporary_password_expires_at.is_(None),
+            )
         ).one_or_none()
 
 

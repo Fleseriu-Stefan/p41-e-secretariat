@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Feedback, Heading } from "./RequestUI";
+import { AccountAdmin } from "./AccountAdmin";
+import { Feedback } from "./RequestUI";
 import { roleNames, useApi } from "./portal-api";
 import type { Account, Role } from "./portal-api";
 import { ExamSchedule, StaffRequests } from "./StaffRequests";
@@ -54,6 +55,6 @@ export function Portal({ role, onLogout, loggingOut, error }: {
     {active === "profil" && <StudentProfile />}
     {active === "coada" && <StaffRequests approver={role === "approver"} />}
     {active === "examene" && <ExamSchedule />}
-    {role === "admin" && <main className="portal"><Heading title="Administrare" /></main>}
+    {role === "admin" && <AccountAdmin />}
   </>;
 }

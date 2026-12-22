@@ -9,6 +9,14 @@ from app.db import DatabaseSettings
 Role = Literal["student", "secretary", "approver", "admin"]
 
 
+def normalize_email(value: str) -> str:
+    email = value.strip().lower()
+    parts = email.split("@")
+    if len(email) > 254 or len(parts) != 2 or not all(parts) or any(c.isspace() or ord(c) < 32 for c in email):
+        raise ValueError("A valid email address is required.")
+    return email
+
+
 class AppSettings(DatabaseSettings):
     app_env: Literal["development", "production"] = "production"
     app_origin: str
@@ -27,11 +35,7 @@ class AppSettings(DatabaseSettings):
     @field_validator("admin_email")
     @classmethod
     def normalize_admin_email(cls, value: str) -> str:
-        email = value.strip().lower()
-        parts = email.split("@")
-        if len(email) > 254 or len(parts) != 2 or not all(parts) or any(c.isspace() for c in email):
-            raise ValueError("ADMIN_EMAIL must be a valid email address.")
-        return email
+        return normalize_email(value)
 
     @model_validator(mode="after")
     def validate_security_settings(self) -> Self:

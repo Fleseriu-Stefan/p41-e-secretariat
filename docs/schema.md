@@ -19,6 +19,7 @@ erDiagram
         string email UK
         string display_name
         string password_hash
+        datetime temporary_password_expires_at
         string role
     }
     STUDENTS {

@@ -15,6 +15,7 @@ users = sa.Table(
     sa.Column("email", sa.String(254), nullable=False, unique=True),
     sa.Column("display_name", sa.String(160)),
     sa.Column("password_hash", sa.String(255), nullable=False),
+    sa.Column("temporary_password_expires_at", sa.DateTime),
     sa.Column("role", sa.String(16, collation="utf8mb4_bin"), nullable=False),
     sa.CheckConstraint("role IN ('student', 'secretary', 'approver', 'admin')", name="ck_users_role"),
     mysql_engine="InnoDB",

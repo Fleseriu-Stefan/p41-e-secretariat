@@ -42,7 +42,7 @@ Keep the previous release revision and Caddyfile backup. Review logs from the fa
 
 ## Unit 3 pre-merge preparation
 
-1. In Azure Storage, create the private Blob container `p41-request-files` in the account dedicated to P41 and disallow Blob anonymous access on that account. The application uses an HTTPS connection string with an account key for uploads and service SAS issuance.
+1. In Azure Storage, create the private Blob container `p41-request-files` in the account dedicated to P41 and disallow Blob anonymous access on that account. Require secure transfer, allow the dedicated account key, and make the Blob endpoint reachable by the pilot browsers. The application uses an HTTPS connection string with that key for uploads and service SAS issuance.
 2. On the VM, use `sudoedit /etc/p41-e-secretariat/production.env`. Set the following values and keep the file root-owned with mode `0600`. Use a single-quoted value for the connection string because the release script sources this file. Keep the actual value out of terminal output and logs.
 
    ```dotenv
@@ -88,4 +88,4 @@ Keep the previous release revision and Caddyfile backup. Review logs from the fa
    sha256sum -c "${backup_path}.sha256"
    ```
 
-4. Keep the printed revision and checksum verification with the release record. Confirm the restore queries succeeded before authorizing the merge. After deployment, verify the Blob container through an approved pilot account by uploading and downloading a fictional attachment. The local Azurite Compose override is absent from production.
+4. Keep the printed revision and checksum verification with the release record. Migration `0006` blocks downgrade while temporary passwords are present. Restore the verified pre-merge backup if rollback requires restoring the earlier schema. Confirm the restore queries succeeded before authorizing the merge. After deployment, verify the Blob container through an approved pilot account by uploading and downloading a fictional attachment. The local Azurite Compose override is absent from production.
