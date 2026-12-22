@@ -14,6 +14,7 @@
 - C-003 · Application security environment · provided
 - C-004 · Health and identity API · provided
 - C-005 · Request attachment storage environment · provided
+- C-006 · Unit 3 request API · provided
 
 ---
 
@@ -69,6 +70,16 @@
 - **Rules:** Scope SAS links to one blob and read-only access for five minutes. Do not write connection values or SAS query strings to logs.
 - **Evidence:** D-047.
 - **Source:** user · confidence high
+
+### C-006 · Unit 3 request API
+
+- **Status:** approved
+- **Interface:** Student profile and options, request types, exam schedule, request list, and request detail under `/api/student`. Staff queue, decisions, bulk approval, and exam maintenance under `/api/staff`. Attachment access under `/api/requests/{request_id}/attachments/{attachment_id}`.
+- **Consumers:** React request portal and disposable MySQL integration tests.
+- **Shape:** Submission is a form with a JSON `payload` and an optional `attachment` file. Request details include the submitted profile, fields, attachment metadata, and ordered events. A staff action sends the current event version. The download route returns a five-minute SAS URL after authorization.
+- **Rules:** Student requests belong to the authenticated student. Secretary and approver actions follow the saved workflow. An approver can review a forwarded request. Mutations check Origin. Stale decisions and whole bulk selections fail with HTTP 409.
+- **Evidence:** `backend/app/request_routes.py`, `backend/app/staff_routes.py`, `backend/tests/test_requests.py`, and `backend/tests/test_request_workflow.py`.
+- **Source:** code · confidence high
 
 ## Consumed
 

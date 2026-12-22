@@ -140,7 +140,7 @@ def check_request_access(connection, row, account):
     if account.role == "approver" and (row["workflow_snapshot"] or {}).get("approver"):
         if row.get("workflow_step") == "decision":
             return
-        if "action" in request_events.c and connection.scalar(select(request_events.c.id).where(
+        if connection.scalar(select(request_events.c.id).where(
             request_events.c.request_id == row["id"], request_events.c.action == "forward",
         ).limit(1)) is not None:
             return
@@ -164,8 +164,8 @@ def request_detail(connection, row):
         "form_schema": row["form_schema_snapshot"] or {},
         "approver": (row["workflow_snapshot"] or {}).get("approver"),
         "events": [{
-            "action": event.get("action") or ("submit" if event["previous_status"] is None else event["new_status"]),
-            "reason": event.get("reason"), "actor": event["display_name"], "role": event["role"],
+            "action": event["action"] or ("submit" if event["previous_status"] is None else event["new_status"]),
+            "reason": event["reason"], "actor": event["display_name"], "role": event["role"],
             "status": event["new_status"], "occurred_at": event["occurred_at"],
         } for event in history],
         "attachments": [dict(file) for file in files],
@@ -248,12 +248,12 @@ def install_request_routes(app, database, current_account, require_origin, stora
                     raise HTTPException(503, detail="attachment_storage_unavailable")
                 result = connection.execute(insert(requests).values(
                     student_id=profile["id"], request_type_id=entry["id"], status="submitted",
-                    form_data=fields, profile_snapshot=snapshot, workflow_snapshot=workflow,
+                    form_data=fields, profile_snapshot=snapshot, workflow_snapshot=workflow, workflow_step=workflow["initial"],
                     form_schema_snapshot=schema,
                 ))
                 request_id = result.inserted_primary_key[0]
                 connection.execute(insert(request_events).values(
-                    request_id=request_id, actor_user_id=account.id, new_status="submitted",
+                    request_id=request_id, actor_user_id=account.id, new_status="submitted", action="submit",
                 ))
                 if file:
                     blob_name = random_blob_name()

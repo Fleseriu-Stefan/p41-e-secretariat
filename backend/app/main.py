@@ -21,6 +21,7 @@ from app.auth import (
 )
 from app.attachments import BlobStorage
 from app.request_routes import install_request_routes
+from app.staff_routes import install_staff_routes
 from app.db import create_database_engine
 from app.rate_limits import login_retry_after
 from app.settings import AppSettings, Role
@@ -133,6 +134,7 @@ def create_app(settings: AppSettings | None = None, engine: Engine | None = None
         return {"role": role}
 
     install_request_routes(app, database, current_account, require_origin, storage)
+    install_staff_routes(app, database, current_account, require_origin)
 
     cors = CORSMiddleware(
         app,
