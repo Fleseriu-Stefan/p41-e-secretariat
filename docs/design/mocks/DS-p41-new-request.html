@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerere nouă · E-secretariat</title>
+  <link rel="stylesheet" href="unit-3.css">
+</head>
+<body>
+  <header class="site-header portal-header"><div class="header-inner">
+    <a class="brand" href="DS-p41-my-requests.html"><span class="brand-mark" aria-hidden="true"></span>E-secretariat</a>
+    <nav aria-label="Cont student"><a href="DS-p41-my-requests.html">Cererile mele</a><a href="DS-p41-student-profile.html">Profil</a></nav>
+    <div class="account">
+      <div><strong id="account-name">Mara Dobre</strong><span id="account-role">Student</span></div>
+      <a class="sign-out" href="DS-p41-login.html">Deconectare</a>
+    </div>
+  </div></header>
+  <main class="portal">
+    <header class="page-head"><div><h1>Cerere nouă</h1><p class="subtitle">Alege tipul cererii și completează formularul.</p></div></header>
+    <div class="split">
+      <form class="panel stack" id="request-form">
+        <div class="field"><label for="request-type">Tipul cererii</label>
+          <select id="request-type">
+            <option value="certificate">Adeverință de student</option>
+            <option value="social">Bursă socială · Anexa 1</option>
+            <option value="performance" selected>Bursă · Anexa 5</option>
+            <option value="exam">Reexaminare</option>
+            <option value="equivalence">Echivalare de credite</option>
+          </select>
+        </div>
+        <div class="stack" id="form-fields"></div>
+        <p class="message success" id="submitted" role="status" hidden>Cererea a fost depusă. Poți urmări starea în „Cererile mele”.</p>
+        <div class="row"><button class="action" id="submit" type="submit">Depune cererea</button><a class="action secondary" href="DS-p41-my-requests.html">Înapoi la cereri</a></div>
+      </form>
+      <aside class="panel stack" aria-labelledby="prefill-label">
+        <h2 id="prefill-label">Date din profil</h2>
+        <dl class="facts">
+          <div><dt>Facultate și program</dt><dd>Inginerie · Ingineria Sistemelor Multimedia</dd></div>
+          <div><dt>Anul și grupa</dt><dd>Anul 3 · Grupa 1</dd></div>
+          <div><dt>Nr. matricol, medie și credite</dt><dd>DEMO-01 · 9,40 · 60</dd></div>
+        </dl>
+        <div><a class="action secondary" href="DS-p41-student-profile.html">Vezi profilul</a></div>
+      </aside>
+    </div>
+  </main>
+
+  <template id="certificate">
+    <div class="field"><label for="certificate-name">Numele și prenumele</label><input id="certificate-name" required></div>
+    <div class="field"><label for="certificate-year">Anul universitar</label><input id="certificate-year" placeholder="2026/2027" required></div>
+    <div class="field"><label for="purpose">Scopul adeverinței</label><textarea id="purpose" rows="3" placeholder="De exemplu, pentru transport" required></textarea></div>
+  </template>
+  <template id="social">
+    <div class="field"><label for="social-name">Numele și prenumele</label><input id="social-name" required></div>
+    <div class="two-fields">
+      <div class="field"><label for="social-field">Domeniul sau specializarea</label><input id="social-field" required></div>
+      <div class="field"><label for="social-year">Anul universitar</label><input id="social-year" placeholder="2026/2027" required></div>
+    </div>
+    <label class="check"><input type="checkbox" required>Confirm că sunt student(ă) la buget.</label>
+  </template>
+  <template id="performance">
+    <div class="field"><label for="performance-name">Numele și prenumele</label><input id="performance-name" required></div>
+    <div class="two-fields">
+      <div class="field"><label for="cycle">Ciclul de studii</label><select id="cycle" required><option>Licență</option><option>Master</option></select></div>
+      <div class="field"><label for="field">Domeniul</label><input id="field" placeholder="De exemplu, inginerie" required></div>
+      <div class="field"><label for="points">Număr de puncte</label><input type="number" id="points" min="0" required></div>
+      <div class="field"><label for="performance-year">Anul universitar</label><input id="performance-year" value="2026/2027" required></div>
+    </div>
+    <fieldset id="scholarships" aria-describedby="scholarship-hint scholarship-error">
+      <legend>Tipul bursei</legend>
+      <p class="muted" id="scholarship-hint">Alege una sau mai multe opțiuni.</p>
+      <label class="check"><input type="checkbox" checked>Bursă de performanță II</label>
+      <label class="check"><input type="checkbox">Bursă specială cultural-artistică</label>
+      <label class="check"><input type="checkbox">Bursă specială de voluntariat și activități extracurriculare</label>
+      <label class="check"><input type="checkbox">Bursă de performanță sportivă</label>
+      <p class="message error" id="scholarship-error" role="alert" hidden>Alege cel puțin un tip de bursă.</p>
+    </fieldset>
+  </template>
+  <template id="scholarship-notice">
+    <p class="message"><strong>CNP, serie și număr BI/CI, cont bancar</strong><br>se completează la depunerea fizică</p>
+    <fieldset>
+      <legend>Declarație și acord</legend>
+      <label class="check"><input type="checkbox" required>Declar că datele din cerere sunt corecte.</label>
+      <label class="check"><input type="checkbox" required>Sunt de acord cu prelucrarea datelor transmise prin acest formular.</label>
+    </fieldset>
+  </template>
+  <template id="exam">
+    <div class="field"><label for="exam-discipline">Disciplina</label>
+      <select id="exam-discipline" aria-describedby="exam-date">
+        <option value="18 ianuarie 2027">Baze de date</option>
+        <option value="22 ianuarie 2027">Tehnologii web</option>
+        <option value="">Grafică multimedia</option>
+      </select>
+      <p id="exam-date" class="muted" role="status"></p>
+    </div>
+  </template>
+  <template id="equivalence">
+    <div class="field"><label for="equivalence-discipline">Disciplina</label><input id="equivalence-discipline" required></div>
+    <div class="two-fields">
+      <div class="field"><label for="origin-institution">Instituția de origine</label><input id="origin-institution" required></div>
+      <div class="field"><label for="origin-program">Programul de origine</label><input id="origin-program" required></div>
+      <div class="field"><label for="origin-kind">Proveniența disciplinei</label><select id="origin-kind"><option value="external">Altă facultate sau universitate</option><option value="internal">Aceeași facultate</option></select></div>
+      <div class="field"><label for="credits">Credite</label><input id="credits" type="number" min="0" required></div>
+      <div class="field"><label for="grade">Nota</label><input id="grade" type="number" step="any" required></div>
+    </div>
+    <div class="field" id="course-sheet-field">
+      <label for="course-sheet">Fișa disciplinei</label><input id="course-sheet" type="file" aria-describedby="course-sheet-hint">
+      <p class="muted" id="course-sheet-hint">Este obligatorie pentru disciplinele de la altă facultate sau universitate.</p>
+    </div>
+  </template>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const type = document.querySelector("#request-type");
+    const fields = document.querySelector("#form-fields");
+    const submit = document.querySelector("#submit");
+    const feedback = document.querySelector("#submitted");
+
+    function showForm() {
+      const current = type.value;
+      fields.replaceChildren(document.getElementById(current).content.cloneNode(true));
+      feedback.hidden = true;
+      submit.disabled = false;
+      if (current === "social" || current === "performance") {
+        fields.append(document.querySelector("#scholarship-notice").content.cloneNode(true));
+      }
+      if (current === "exam") {
+        const discipline = document.querySelector("#exam-discipline");
+        const date = document.querySelector("#exam-date");
+        function showDate() {
+          submit.disabled = !discipline.value;
+          date.className = discipline.value ? "muted" : "message error";
+          date.textContent = discipline.value ? "Examen programat pe " + discipline.value + "." : "Disciplina nu are încă o dată de examen programată.";
+        }
+        if (params.get("state") === "unscheduled") discipline.value = "";
+        discipline.addEventListener("change", showDate);
+        showDate();
+      }
+      if (current === "equivalence") {
+        const origin = document.querySelector("#origin-kind");
+        const sheet = document.querySelector("#course-sheet");
+        function updateAttachment() {
+          sheet.required = origin.value === "external";
+          sheet.disabled = !sheet.required;
+          document.querySelector("#course-sheet-field").hidden = !sheet.required;
+        }
+        origin.addEventListener("change", updateAttachment);
+        updateAttachment();
+      }
+    }
+
+    if (Array.from(type.options).some(option => option.value === params.get("type"))) type.value = params.get("type");
+    type.addEventListener("change", showForm);
+    document.querySelector("form").addEventListener("submit", event => {
+      event.preventDefault();
+      const scholarship = document.querySelector("#scholarships");
+      if (scholarship && !scholarship.querySelector(":checked")) {
+        document.querySelector("#scholarship-error").hidden = false;
+        scholarship.querySelector("input").focus();
+        return;
+      }
+      if (scholarship) document.querySelector("#scholarship-error").hidden = true;
+      feedback.hidden = false;
+    });
+    showForm();
+  </script>
+</body>
+</html>

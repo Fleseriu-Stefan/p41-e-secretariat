@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profilul de student · E-secretariat</title>
+  <link rel="stylesheet" href="unit-3.css">
+</head>
+<body>
+  <header class="site-header portal-header"><div class="header-inner">
+    <a class="brand" href="DS-p41-my-requests.html"><span class="brand-mark" aria-hidden="true"></span>E-secretariat</a>
+    <nav aria-label="Cont student"><a href="DS-p41-my-requests.html">Cererile mele</a><a href="DS-p41-student-profile.html" aria-current="page">Profil</a></nav>
+    <div class="account">
+      <div><strong id="account-name">Mara Dobre</strong><span id="account-role">Student</span></div>
+      <a class="sign-out" href="DS-p41-login.html">Deconectare</a>
+    </div>
+  </div></header>
+  <main class="portal">
+    <header class="page-head"><div><h1>Profilul de student</h1><p class="subtitle">Completează datele de studii o singură dată. Le folosim pentru a precompleta cererile.</p></div></header>
+    <div class="split">
+      <form class="panel stack">
+        <div class="field"><label for="faculty">Facultatea</label><input id="faculty" required></div>
+        <div class="field"><label for="program">Programul de studii</label><input id="program" required></div>
+        <div class="two-fields">
+          <div class="field"><label for="year">Anul de studii</label><input id="year" type="number" min="1" required></div>
+          <div class="field"><label for="group">Grupa</label><input id="group" required></div>
+          <div class="field"><label for="matriculation">Numărul matricol</label><input id="matriculation" required></div>
+          <div class="field"><label for="average">Media</label><input id="average" type="number" min="0" max="10" step="any" required></div>
+          <div class="field"><label for="credits">Credite</label><input id="credits" type="number" min="0" required></div>
+        </div>
+        <p class="message success" role="status" hidden>Profilul a fost salvat.</p>
+        <div class="row"><button class="action" type="submit">Salvează profilul</button><a class="action secondary" href="DS-p41-new-request.html">Mergi la cerere</a></div>
+      </form>
+    </div>
+  </main>
+  <script>
+    document.querySelector("form").addEventListener("submit", event => {
+      event.preventDefault();
+      document.querySelector("[role=status]").hidden = false;
+    });
+  </script>
+</body>
+</html>

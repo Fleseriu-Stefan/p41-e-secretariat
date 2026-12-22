@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cererile mele · E-secretariat</title>
+  <link rel="stylesheet" href="unit-3.css">
+</head>
+<body>
+  <header class="site-header portal-header"><div class="header-inner">
+    <a class="brand" href="DS-p41-my-requests.html"><span class="brand-mark" aria-hidden="true"></span>E-secretariat</a>
+    <nav aria-label="Cont student">
+      <a href="DS-p41-my-requests.html" aria-current="page">Cererile mele</a>
+      <a href="DS-p41-student-profile.html">Profil</a>
+    </nav>
+    <div class="account">
+      <div><strong id="account-name">Mara Dobre</strong><span id="account-role">Student</span></div>
+      <a class="sign-out" href="DS-p41-login.html">Deconectare</a>
+    </div>
+  </div></header>
+  <main class="portal">
+    <header class="page-head">
+      <div><h1>Cererile mele</h1><p class="subtitle">Vezi starea și istoricul cererilor depuse.</p></div>
+      <a class="action" href="DS-p41-new-request.html">Cerere nouă</a>
+    </header>
+    <div class="split" id="requests">
+      <section class="panel stack" aria-labelledby="submitted-title">
+        <h2 id="submitted-title">Cereri depuse</h2>
+        <ul class="records">
+          <li class="row spread">
+            <div><a href="?request=127" aria-current="true">Adeverință de student</a><p class="muted">Cererea #127 · 18 dec. 2026</p></div>
+            <span class="status review">În verificare</span>
+          </li>
+          <li class="row spread">
+            <div><a href="?request=121">Reexaminare</a><p class="muted">Cererea #121 · 16 dec. 2026</p></div>
+            <span class="status success">Eliberată</span>
+          </li>
+          <li class="row spread">
+            <div><a href="?request=109">Echivalare de credite</a><p class="muted">Cererea #109 · 10 dec. 2026</p></div>
+            <span class="status error">Respinsă</span>
+          </li>
+        </ul>
+      </section>
+      <section class="panel stack" aria-labelledby="detail-title">
+        <div class="stack"><div><p class="muted" id="request-reference">Cererea #127</p><h2 id="detail-title">Adeverință de student</h2></div>
+          <span class="status review" id="detail-status">În verificare</span>
+          <p class="message error" id="rejection" hidden>Motivul respingerii: creditele disciplinei nu corespund cererii de echivalare.</p>
+        </div>
+        <h3>Istoric</h3>
+        <ol class="history" id="history">
+          <li><strong>Depusă</strong><p class="muted">Tu · 18 dec. 2026, 09:12</p></li>
+          <li><strong>Preluată de secretariat</strong><p class="muted">Secretariat · 18 dec. 2026, 10:34</p></li>
+          <li><strong>Trimisă spre aprobare</strong><p class="muted">Secretariat · 19 dec. 2026, 08:42 · Decan</p></li>
+        </ol>
+      </section>
+    </div>
+    <section class="panel stack preview-placeholder" id="alternate" hidden aria-live="polite"></section>
+  </main>
+  <template id="empty"><h2>Nu ai cereri depuse</h2><p>Cererile apar aici după ce le depui.</p></template>
+  <template id="loading"><h2>Se încarcă cererile…</h2></template>
+  <template id="error"><h2>Cererile nu s-au încărcat</h2><p>Încearcă din nou.</p><div><a class="action secondary" href="DS-p41-my-requests.html">Reîncearcă</a></div></template>
+  <template id="history-109">
+    <li><strong>Depusă</strong><p class="muted">Tu · 10 dec. 2026, 11:10</p></li>
+    <li><strong>Preluată de secretariat</strong><p class="muted">Secretariat · 11 dec. 2026, 09:05</p></li>
+    <li><strong>Trimisă spre aprobare</strong><p class="muted">Secretariat · 11 dec. 2026, 14:08</p></li>
+    <li><strong>Respinsă</strong><p class="muted">Comisia de echivalare · 12 dec. 2026, 09:23</p></li>
+  </template>
+  <template id="history-121"><li><strong>Depusă</strong><p class="muted">Tu · 16 dec. 2026, 10:40</p></li><li><strong>În verificare</strong><p class="muted">Secretariat · 16 dec. 2026, 12:13</p></li><li><strong>Aprobată</strong><p class="muted">Secretariat · 17 dec. 2026, 08:40</p></li><li><strong>Eliberată</strong><p class="muted">Secretariat · 17 dec. 2026, 09:03</p></li></template>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const alternate = document.getElementById(params.get("state"));
+    const request = params.get("request");
+    const variants = {
+      109: ["Echivalare de credite", "Respinsă", "error"],
+      121: ["Reexaminare", "Eliberată", "success"],
+    };
+
+    if (alternate instanceof HTMLTemplateElement) {
+      document.querySelector("#requests").hidden = true;
+      const panel = document.querySelector("#alternate");
+      panel.append(alternate.content.cloneNode(true));
+      panel.hidden = false;
+    } else if (Object.hasOwn(variants, request)) {
+      const [title, status, tone] = variants[request];
+      document.querySelector("#request-reference").textContent = "Cererea #" + request;
+      document.querySelector("#detail-title").textContent = title;
+      document.querySelector("#detail-status").textContent = status;
+      document.querySelector("#detail-status").className = "status " + tone;
+      document.querySelector("#rejection").hidden = request !== "109";
+      document.querySelector("#history").replaceChildren(document.querySelector("#history-" + request).content.cloneNode(true));
+      document.querySelector("[aria-current=true]").removeAttribute("aria-current");
+      document.querySelector('a[href="?request=' + request + '"]').setAttribute("aria-current", "true");
+    }
+  </script>
+</body>
+</html>

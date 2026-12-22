@@ -10,3 +10,23 @@ designs:
       - screens/DS-p41-login.1440x900.light.png
     design_ref: mocks/DS-p41-login.html
     status: implemented
+  - id: DS-p41-my-requests
+    kind: screen
+    design_ref: mocks/DS-p41-my-requests.html
+    status: approved
+  - id: DS-p41-new-request
+    kind: screen
+    design_ref: mocks/DS-p41-new-request.html
+    status: approved
+  - id: DS-p41-student-profile
+    kind: screen
+    design_ref: mocks/DS-p41-student-profile.html
+    status: approved
+  - id: DS-p41-secretary-queue
+    kind: screen
+    design_ref: mocks/DS-p41-secretary-queue.html
+    status: approved
+  - id: DS-p41-exam-schedule
+    kind: screen
+    design_ref: mocks/DS-p41-exam-schedule.html
+    status: approved
