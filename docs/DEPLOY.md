@@ -39,3 +39,53 @@ After startup, check `free -h` and the P41 containers with `docker stats --no-st
 ## Recovery
 
 Keep the previous release revision and Caddyfile backup. Review logs from the failed job and containers. Restore the previous app revision only when it supports the current schema. A schema restore requires a verified backup and a coordinated write pause. For a failed first release, withdraw the P41 site and reload Caddy while retaining the P41 volume for diagnosis.
+
+## Unit 3 pre-merge preparation
+
+1. In Azure Storage, create the private Blob container `p41-request-files` in the account dedicated to P41 and disallow Blob anonymous access on that account. Require secure transfer, allow the dedicated account key, and make the Blob endpoint reachable by the pilot browsers. The application uses an HTTPS connection string with that key for uploads and service SAS issuance.
+2. On the VM, use `sudoedit /etc/p41-e-secretariat/production.env`. Set the following values and keep the file root-owned with mode `0600`. Use a single-quoted value for the connection string because the release script sources this file. Keep the actual value out of terminal output and logs.
+
+   ```dotenv
+   AZURE_STORAGE_CONNECTION_STRING='<dedicated Azure Storage connection string>'
+   AZURE_STORAGE_CONTAINER=p41-request-files
+   ```
+
+3. Make and verify a backup using the running production MySQL container before merging. Run the following in a root shell on the VM. The dump contains personal data and stays in the root-only backup directory. The verification restores it into a fresh database in the existing MySQL container and queries only metadata and counts.
+
+   ```bash
+   set -euo pipefail
+   umask 077
+   cd /opt/p41-e-secretariat
+   install -d -m 0700 /var/backups/p41
+   release_compose=(docker compose --env-file /etc/p41-e-secretariat/production.env -p p41 -f docker-compose.yml -f compose.prod.yaml)
+   backup_stamp=$(date -u +%Y%m%dT%H%M%SZ)
+   backup_path="/var/backups/p41/p41-${backup_stamp}.sql.gz"
+   verify_database="p41_backup_verify_${backup_stamp}"
+   "${release_compose[@]}" exec -T db sh -ec '
+     export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"
+     exec mysqldump -uroot --single-transaction --no-tablespaces --set-gtid-purged=OFF        --routines --events --triggers "$MYSQL_DATABASE"
+   ' | gzip -c > "${backup_path}.partial"
+   gzip -t "${backup_path}.partial"
+   mv "${backup_path}.partial" "$backup_path"
+   sha256sum "$backup_path" > "${backup_path}.sha256"
+   sha256sum -c "${backup_path}.sha256"
+
+   backup_mysql() {
+     "${release_compose[@]}" exec -T db sh -ec '
+       export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"
+       exec mysql -uroot --batch "$@"
+     ' sh "$@"
+   }
+   backup_mysql -e "CREATE DATABASE \`$verify_database\`"
+   trap 'backup_mysql -e "DROP DATABASE \`$verify_database\`"' EXIT
+   gzip -dc "$backup_path" | backup_mysql "$verify_database"
+   backup_mysql "$verify_database" -e '
+     SELECT version_num FROM alembic_version;
+     SELECT COUNT(*) AS user_count FROM users;
+     SELECT COUNT(*) AS request_count FROM requests;
+     SELECT COUNT(*) AS registration_count FROM documents;
+   '
+   sha256sum -c "${backup_path}.sha256"
+   ```
+
+4. Keep the printed revision and checksum verification with the release record. Migration `0006` blocks downgrade while temporary passwords are present. Restore the verified pre-merge backup if rollback requires restoring the earlier schema. Confirm the restore queries succeeded before authorizing the merge. After deployment, verify the Blob container through an approved pilot account by uploading and downloading a fictional attachment. The local Azurite Compose override is absent from production.

@@ -10,18 +10,30 @@ erDiagram
     STUDENTS ||--o{ REQUESTS : "submits"
     REQUEST_TYPES ||--o{ REQUESTS : "defines"
     REQUESTS ||--o{ REQUEST_EVENTS : "tracks"
+    REQUESTS ||--o{ REQUEST_ATTACHMENTS : "has"
     REQUESTS ||--o{ DOCUMENTS : "produces"
     DOC_COUNTERS ||--o{ DOCUMENTS : "numbers"
 
     USERS {
         bigint id PK
         string email UK
+        string display_name
         string password_hash
+        datetime temporary_password_expires_at
         string role
     }
     STUDENTS {
         bigint id PK
         bigint user_id FK, UK
+        string faculty
+        string program
+        string study_cycle
+        string field
+        int study_year
+        string group
+        string matriculation_number
+        decimal average
+        int credits
     }
     AUTH_SESSIONS {
         binary token_digest PK
@@ -47,6 +59,10 @@ erDiagram
         bigint request_type_id FK
         string status
         json form_data
+        json profile_snapshot
+        json workflow_snapshot
+        json form_schema_snapshot
+        string workflow_step
         datetime created_at
     }
     REQUEST_EVENTS {
@@ -54,8 +70,24 @@ erDiagram
         bigint request_id FK
         bigint actor_user_id FK
         string previous_status
+        string action
+        string reason
         string new_status
         datetime occurred_at
+    }
+    EXAM_SCHEDULE {
+        bigint id PK
+        string discipline
+        string discipline_key UK
+        date exam_date
+    }
+    REQUEST_ATTACHMENTS {
+        bigint id PK
+        bigint request_id FK
+        string blob_name UK
+        string filename
+        string content_type
+        int size
     }
     DOC_COUNTERS {
         int registration_year PK

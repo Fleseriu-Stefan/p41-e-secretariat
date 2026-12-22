@@ -20,23 +20,25 @@
 - Q-009 · App layout and verification commands
 - Q-010 · UI design and screenshot command · _answered_
 - Q-011 · Azure release setup
+- Q-012 · Faculty confirmation of the equivalence course-sheet trigger · _investigating_
 
 ---
 
 ## Q-001 · Request policy and workflow configuration
 
 - **Status:** open
-- **Blocks:** Form fields, remaining validations, transitions, remaining approver assignments, and how changes affect submitted requests. Re-examination schedule source and ownership and the exact conditions that require a course sheet are open.
+- **Blocks:** Remaining request policies outside the Unit 3 configuration. The faculty's confirmation of the course-sheet trigger is tracked in Q-012.
 - **Who answers:** Project owner
 - **Answer (interview):** D-037 and D-040 through D-043 record known approval and request rules.
+- **Answer (Unit 3, 2026-12-22):** The secretary maintains a discipline-and-date exam schedule in the portal. Seed sample entries for demonstration. The equivalence form asks for discipline, originating institution and program, credits, and grade. Students complete a profile once with faculty, program, study year, group, matriculation number, average, and credits. Prefill requests from that profile. A submitted request keeps its workflow, profile snapshot, account name, and scheduled exam date. Faculty, program, study cycle, domain, and year come from configured choices. Average and credits are self-declared. Normalize discipline names for duplicate detection and accept only current or future exam dates.
 
 ## Q-002 · Identity and permissions
 
 - **Status:** open
-- **Blocks:** General account provisioning and the feature role-permission matrix.
+- **Blocks:** Account provisioning and permissions outside the confirmed Unit 1 and Unit 3 scope. Pilot accounts follow D-046.
 - **Who answers:** Project owner
-- **Answer (Unit 1):** Local sign-in, session and dashboard authorization rules are approved in D-021. General provisioning and the feature permission matrix are open.
-- **Confirmed:** 2026-12-10
+- **Answer (Unit 1):** Local sign-in, session and dashboard authorization rules are approved in D-021.
+- **Answer (Unit 3, 2026-12-22):** The secretary approves re-examinations and checks both scholarship files before the scholarship commission decides. The secretary forwards certificates for dean sign-off. The equivalence commission decides credit equivalence. The secretary marks a request issued after handover or communication. One approver account represents the dean and both commissions in Unit 3. Individual approver assignments are a limitation of this unit.
 
 ## Q-003 · Notification delivery
 
@@ -50,6 +52,7 @@
 - **Blocks:** Number formatting, issuance and cancellation rules, PDF templates, and public response fields.
 - **Who answers:** Project owner
 - **Answer (Unit 1):** D-036 supersedes D-023 and fixes the registration year to the calendar year. Number formatting, issuance and cancellation policy, and public verification details are open.
+- **Answer (Unit 3, 2026-12-22):** The secretary records handover or communication as the issued status. D-047 governs Unit 3 attachments using Azure Blob Storage.
 
 ## Q-005 · Working-day calendar and cutoff rules
 
@@ -68,8 +71,9 @@
 ## Q-007 · Secretariat queue and appointments
 
 - **Status:** open
-- **Blocks:** Allowed bulk actions, behavior on partial failure, slot capacity, and booking and cancellation rules.
+- **Blocks:** Additional bulk actions, slot capacity, and booking and cancellation rules.
 - **Who answers:** Project owner
+- **Answer (Unit 3, 2026-12-22):** Bulk approval applies to requests whose current workflow step permits secretary approval. Reject the entire selection if any request is stale or ineligible. A certificate is forwarded for dean sign-off.
 
 ## Q-008 · FAQ ownership and content
 
@@ -98,3 +102,12 @@
 - **Blocks:** Hostname, Compose service configuration, release process, access, and recovery.
 - **Who answers:** Project owner
 - **Answer (Azure deployment):** The owner identified the shared CompanyWatch VM and its Caddy ingress. The automatic release rules are in D-032 through D-034. Verify the Azure public IP allocation and approve the VM bootstrap before release.
+- **Answer (Unit 3, 2026-12-22):** D-047 places attachment storage outside the VM. Verify a database backup before merging the schema changes.
+
+## Q-012 · Faculty confirmation of the equivalence course-sheet trigger
+
+- **Status:** investigating
+- **Blocks:** Treating the Unit 3 trigger as confirmed faculty policy.
+- **Who answers:** Secretariat, through the project owner
+- **Proposed answer:** Require the course sheet when the discipline comes from another faculty or university. Unit 3 uses this as a configurable assumption pending confirmation.
+- **Source:** user

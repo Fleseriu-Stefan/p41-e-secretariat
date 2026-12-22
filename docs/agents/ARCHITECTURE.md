@@ -42,8 +42,9 @@ Portal and public verification users
 
 | State | Where |
 |---|---|
-| Requests, workflows, history, and registration sequence | The initial schema defines these MySQL tables. Appointment storage belongs to a later unit. |
+| Requests, workflows, history, and registration sequence | The initial schema defines these MySQL tables. A request snapshots its workflow, form schema, and student profile. The exam date is part of submitted re-examination data. |
 | Grade import and scholarship rule data | Stored rule representation and import schema await Q-006. |
+| Request attachments | Private Azure Blob Storage, with Azurite in local Compose and CI. MySQL stores attachment metadata only. See D-047 and C-005. |
 | Generated PDFs | Storage and issuance lifecycle await Q-004. |
 | Academic calendar | Sources and update process await Q-005. |
 
@@ -54,7 +55,7 @@ See [AGENTS.md](../../AGENTS.md) for the Compose and test commands. Azure releas
 
 ## Boundaries
 
-Portal roles are defined in D-014. FastAPI enforces the dashboard roles and stores session digests and login windows in MySQL. See C-004.
+Portal roles are defined in D-037. FastAPI enforces the dashboard roles and stores session digests and login windows in MySQL. See C-004.
 The local server uses the socket peer for IP limits. Proxy trust for deployment belongs to Unit 2.
 Public verification is required by D-007. Its response fields await Q-004.
 The [contract ledger](CONTRACTS.md) defines interfaces as they become available.

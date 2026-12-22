@@ -12,6 +12,7 @@
 - D-035 · P41 MySQL buffer pool on the shared VM
 - D-033 · Automatic release from main
 - D-034 · Live smoke checks and release recovery
+- D-047 · Private request attachment storage
 
 ### [Delivery](decisions/delivery.md)
 - D-015 · Frontend stack
@@ -38,6 +39,7 @@
 - D-041 · Equivalence commission and conditional course sheet
 - D-043 · Student certificate availability and sign-off
 - D-044 · FAQ topics
+- D-045 · Physical submission of sensitive identifiers
 
 ### [Scholarship](decisions/scholarship.md)
 - D-010 · Scholarship rules as data
@@ -57,5 +59,8 @@
 - D-029 · API browser security
 - D-030 · Python dependency audit gate
 - D-031 · First login delivery
+
+### [Unit 3](decisions/unit-3.md)
+- D-046 · Admin-managed pilot accounts
 
 ---

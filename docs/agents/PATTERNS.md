@@ -8,6 +8,7 @@
 ## Index
 - PATTERN-001 · Initialize a counter before locking it · candidate
 - PATTERN-002 · Check register compatibility before MySQL DDL · candidate
+- PATTERN-003 · Recheck credentials under the account lock · candidate
 
 ---
 
@@ -27,4 +28,13 @@
 - **How:** Check persisted identifiers and counters against the new scope before DDL, and report the first incompatible scope.
 - **Example:** `backend/alembic/versions/0003_shared_annual_register.py` checks whether each year can form a gap-free shared register.
 - **Why:** MySQL DDL implicitly commits. Checking first lets an operator resolve incompatible history while the original schema is intact.
+- **Source:** code · confidence high
+
+## PATTERN-003 · Recheck credentials under the account lock
+
+- **Status:** candidate
+- **Use when:** Sign-in can race with password replacement or administrative session revocation.
+- **How:** Verify the password, lock the account row, then check that the credential state still matches before opening or replacing a session. Revoke sessions in the same transaction that changes the credential.
+- **Example:** `backend/app/auth.py`, `backend/app/account_routes.py`, and the concurrent first-login case in `backend/tests/test_pilot_accounts.py`.
+- **Why:** A sign-in that verified the previous password cannot recreate a session after a reset.
 - **Source:** code · confidence high

@@ -43,6 +43,8 @@ test("submits by keyboard, keeps a pending state, and clears the session on logo
     await route.fulfill({ json: { role: "approver" } });
   });
   await page.route("**/api/auth/logout", (route) => route.fulfill({ status: 204 }));
+  await page.route("**/api/account", route => route.fulfill({ json: { role: "approver", name: "Aprobator demo" } }));
+  await page.route("**/api/staff/requests", route => route.fulfill({ json: [] }));
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Autentificare" })).toBeVisible();

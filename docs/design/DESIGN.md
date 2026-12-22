@@ -30,9 +30,10 @@ board or Figma.
 3. **Tokens only.** Colors, sizes, spacing, radii, shadows, fonts and durations come
    from the tables below. No raw hex, px or font name in component code.
 4. **Cover every state:** default, hover, focus, active, disabled; empty, loading,
-   error, success; long text, many items, one item; light and dark.
+   error, success; long text, many items, one item; light and dark unless the project
+   owner has approved a light-only scope.
 5. **Screenshot and compare** (command in AGENTS.md section 2): every changed screen,
-   light and dark, at the smallest and largest supported size. Save as
+   in the same themes as step 4, at the smallest and largest supported size. Save as
    `screens/<DS-id>.<light|dark>.png`. Look at each one before you report.
 6. **Record.** Update `registry.yaml` (new DS- ID, status `implemented`, source
    file). Republish the changed screens if the project uses a board. A reusable UI practice becomes
@@ -100,7 +101,7 @@ them; a ticket with UI has a design subtask instead (team addon).
 
 ## Tokens
 
-The login uses light mode at 360×800 and 1440×900, as approved in D-031.
+The login uses light mode at 360×800 and 1440×900, as approved in D-031. The project owner approved light mode at the same review sizes for Unit 3 on 2026-12-22.
 
 ### Color
 | Token | Light | Use |

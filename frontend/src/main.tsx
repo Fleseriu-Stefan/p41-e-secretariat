@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
+import { Portal } from "./Portal";
 import "./styles.css";
+import "./portal.css";
 
 const roleLabels = {
   student: "Student",
@@ -45,7 +47,8 @@ function loginError(response: Response): string {
 
 function LoginPage() {
   const [role, setRole] = useState<Role | null>(null);
-  const [operation, setOperation] = useState<"restore" | "login" | "logout" | null>("restore");
+  const [operation, setOperation] = useState<"restore" | "login" | "change" | "logout" | null>("restore");
+  const [temporary, setTemporary] = useState<{ email: string; password: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<LoginField, string>>>({});
   const emailInput = useRef<HTMLInputElement>(null);
@@ -111,12 +114,54 @@ function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.value.trim(), password: password.value }),
       });
+      if (response.status === 409) {
+        const challenge: unknown = await response.json();
+        if (typeof challenge === "object" && challenge !== null && "detail" in challenge
+            && challenge.detail === "password_change_required") {
+          setTemporary({ email: email.value.trim(), password: password.value });
+          form.reset();
+          return;
+        }
+      }
       if (!response.ok) {
         setError(loginError(response));
         return;
       }
       const signedInRole = await readRole(response);
       form.reset();
+      setRole(signedInRole);
+    } catch {
+      setError(serviceError);
+    } finally {
+      setOperation(null);
+    }
+  }
+
+  async function replacePassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!temporary || operation) return;
+    const form = new FormData(event.currentTarget);
+    const password = String(form.get("new-password"));
+    if (password !== form.get("confirm-password")) {
+      setError("Parolele noi nu coincid.");
+      return;
+    }
+    setOperation("change");
+    setError(null);
+    try {
+      const response = await fetch("/api/auth/change-temporary-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: temporary.email, temporary_password: temporary.password, new_password: password }),
+      });
+      if (!response.ok) {
+        setError(response.status === 401 ? "Parola temporară nu mai este valabilă. Revino la autentificare."
+          : response.status === 422 ? "Alege o parolă nouă de cel puțin 12 caractere, diferită de cea temporară."
+          : loginError(response));
+        return;
+      }
+      const signedInRole = await readRole(response);
+      setTemporary(null);
       setRole(signedInRole);
     } catch {
       setError(serviceError);
@@ -146,6 +191,8 @@ function LoginPage() {
     ? "Se verifică datele…"
     : operation === "restore" ? "Se verifică sesiunea…" : "Intră în cont";
 
+  if (role) return <Portal role={role} onLogout={() => void signOut()} loggingOut={operation === "logout"} error={error} />;
+
   return (
     <>
       <header className="site-header">
@@ -156,18 +203,20 @@ function LoginPage() {
       </header>
       <main>
         <section className="card" aria-labelledby="heading">
-          <h1 id="heading">Autentificare</h1>
-          <p className="subtitle">Portalul de cereri al Facultății de Inginerie</p>
-          {role ? (
-            <div className="session" aria-busy={operation === "logout"}>
-              <p className="message success" role="status">Te-ai autentificat. Rol: <strong>{roleLabels[role]}</strong>.</p>
-              {errorMessage}
-              <button type="button" onClick={signOut} disabled={operation === "logout"}>
-                {operation === "logout" ? "Se închide sesiunea…" : "Deconectare"}
-              </button>
-            </div>
-          ) : (
-            <form method="post" noValidate onSubmit={signIn} aria-busy={operation !== null}>
+          <h1 id="heading">{temporary ? "Schimbă parola temporară" : "Autentificare"}</h1>
+          <p className="subtitle">{temporary ? "Alege o parolă de cel puțin 12 caractere pentru contul tău." : "Portalul de cereri al Facultății de Inginerie"}</p>
+          {temporary ? <form method="post" onSubmit={replacePassword} aria-busy={operation === "change"}>
+            <div className="field"><label htmlFor="new-password">Parolă nouă</label>
+              <input id="new-password" name="new-password" type="password" autoComplete="new-password" autoFocus required minLength={12} maxLength={1024} /></div>
+            <div className="field"><label htmlFor="confirm-password">Confirmă parola nouă</label>
+              <input id="confirm-password" name="confirm-password" type="password" autoComplete="new-password" required minLength={12} maxLength={1024} /></div>
+            {errorMessage}
+            <button type="submit" disabled={operation === "change"}>Schimbă parola și intră în cont</button>
+            <button type="button" disabled={operation === "change"} onClick={() => {
+              setTemporary(null);
+              setError(null);
+            }}>Înapoi la autentificare</button>
+          </form> : <form method="post" noValidate onSubmit={signIn} aria-busy={operation !== null}>
               <div className="field">
                 <label htmlFor="email">Adresă de e-mail</label>
                 <input
@@ -201,8 +250,7 @@ function LoginPage() {
               <button type="submit" disabled={operation !== null} aria-describedby={error ? "login-error" : undefined}>
                 {submitLabel}
               </button>
-            </form>
-          )}
+            </form>}
         </section>
       </main>
     </>

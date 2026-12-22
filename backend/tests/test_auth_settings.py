@@ -37,11 +37,11 @@ def test_production_rejects_an_insecure_cookie(settings_env, monkeypatch):
         AppSettings(_env_file=None)
 
 
-def test_production_configures_all_four_seed_accounts(settings_env, monkeypatch):
+def test_production_configures_all_four_seed_accounts(settings_env, monkeypatch, production_storage):
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("APP_ORIGIN", PRODUCTION_ORIGIN)
     monkeypatch.setenv("COOKIE_SECURE", "true")
-    settings = AppSettings(_env_file=None)
+    settings = AppSettings(_env_file=None, **production_storage)
     assert {role for role, _, _ in settings.seed_accounts()} == {
         "student", "secretary", "approver", "admin"
     }
@@ -73,3 +73,12 @@ def test_rate_limit_settings_must_be_positive(settings_env, monkeypatch, setting
     monkeypatch.setenv(setting, "0")
     with pytest.raises(ValidationError):
         AppSettings(_env_file=None)
+
+
+@pytest.mark.parametrize("setting", ("azure_storage_connection_string", "azure_storage_container"))
+def test_production_requires_blob_settings(settings_env, production_storage, monkeypatch, setting):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("APP_ORIGIN", PRODUCTION_ORIGIN)
+    monkeypatch.setenv("COOKIE_SECURE", "true")
+    with pytest.raises(ValidationError, match="required in production"):
+        AppSettings(_env_file=None, **{**production_storage, setting: ""})

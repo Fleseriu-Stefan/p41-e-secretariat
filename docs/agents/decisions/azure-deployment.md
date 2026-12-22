@@ -37,3 +37,13 @@
 - **Evidence:** Project owner's combined login and Azure deployment plan approval.
 - **Source:** user · confidence high
 - **Confirmed:** 2026-12-11
+
+## D-047 · Private request attachment storage
+
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Rule:** Store Unit 3 attachments in the private Azure Blob container `p41-request-files`. Use Azurite only in local Compose and CI. Accept PDF, JPEG, or PNG through an authenticated API upload, up to 5 MB per file. Verify the file format and generate the blob name on the server. Authorize access to the request before issuing a read-only SAS for one blob with a five-minute lifetime. Require the Azure connection string and container name in production. Keep SAS query strings out of application logs. Use the existing CompanyWatch Caddy configuration.
+- **Why:** The storage service runs outside the shared 4 GB VM and supports private attachments.
+- **Evidence:** Project owner's Unit 3 storage approval.
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-22

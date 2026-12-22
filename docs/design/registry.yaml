@@ -10,3 +10,59 @@ designs:
       - screens/DS-p41-login.1440x900.light.png
     design_ref: mocks/DS-p41-login.html
     status: implemented
+  - id: DS-p41-my-requests
+    kind: screen
+    design_ref: mocks/DS-p41-my-requests.html
+    source: frontend/src/StudentRequests.tsx
+    screenshots:
+      - screens/DS-p41-my-requests.360x800.light.png
+      - screens/DS-p41-my-requests.1440x900.light.png
+    status: implemented
+  - id: DS-p41-new-request
+    kind: screen
+    design_ref: mocks/DS-p41-new-request.html
+    source: frontend/src/StudentRequests.tsx
+    screenshots:
+      - screens/DS-p41-new-request.360x800.light.png
+      - screens/DS-p41-new-request.1440x900.light.png
+    status: implemented
+  - id: DS-p41-student-profile
+    kind: screen
+    design_ref: mocks/DS-p41-student-profile.html
+    source: frontend/src/StudentRequests.tsx
+    screenshots:
+      - screens/DS-p41-student-profile.360x800.light.png
+      - screens/DS-p41-student-profile.1440x900.light.png
+    status: implemented
+  - id: DS-p41-secretary-queue
+    kind: screen
+    design_ref: mocks/DS-p41-secretary-queue.html
+    source: frontend/src/StaffRequests.tsx
+    screenshots:
+      - screens/DS-p41-secretary-queue.360x800.light.png
+      - screens/DS-p41-secretary-queue.approver.360x800.light.png
+      - screens/DS-p41-secretary-queue.1440x900.light.png
+      - screens/DS-p41-secretary-queue.approver.1440x900.light.png
+    status: implemented
+  - id: DS-p41-exam-schedule
+    kind: screen
+    design_ref: mocks/DS-p41-exam-schedule.html
+    source: frontend/src/StaffRequests.tsx
+    screenshots:
+      - screens/DS-p41-exam-schedule.360x800.light.png
+      - screens/DS-p41-exam-schedule.1440x900.light.png
+    status: implemented
+  - id: DS-p41-pilot-accounts
+    kind: screen
+    source: frontend/src/AccountAdmin.tsx
+    screenshots:
+      - screens/DS-p41-pilot-accounts.360x800.light.png
+      - screens/DS-p41-pilot-accounts.1440x900.light.png
+    status: implemented
+  - id: DS-p41-change-temporary-password
+    kind: screen
+    source: frontend/src/main.tsx
+    screenshots:
+      - screens/DS-p41-change-temporary-password.360x800.light.png
+      - screens/DS-p41-change-temporary-password.1440x900.light.png
+    status: implemented
